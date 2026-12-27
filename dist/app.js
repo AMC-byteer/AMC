@@ -157,10 +157,11 @@ function App({onSignOut,setupPasskey,authMessage}){
  const paymentModes=['Cash','GPay','PhonePe','UPI','Bank'];
  const isLocal=row=>row.syncState==='local'||/^(COL-|CHIT\/COL\/)\d{13}$/.test(row.id);
  function transactions(entries){
-  return box('transaction-list',...entries.map(row=>{
+  return box('transaction-list',...entries.map((row,i)=>{
    const account=accounts.find(a=>a.id===row.account);
    const day=new Date(row.date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
    return h('article',{className:'transaction',key:row.id},
+    h('span',{className:'transaction-num','aria-hidden':true},i+1),
     h('span',{className:'transaction-icon','aria-hidden':true},row.mode==='Cash'?'₹':'✓'),
     box('transaction-main',h('strong',null,account.name),h('small',null,row.id+' · '+account.id),row.remarks&&h('small',null,row.remarks)),
     box('transaction-value',h('strong',null,money(row.amount)),h('small',null,row.mode+' · '+day),isLocal(row)&&h('span',{className:'transaction-status'},'Saved locally')));
