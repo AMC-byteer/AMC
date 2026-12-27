@@ -146,12 +146,15 @@ button:active{transform:scale(.97)}
 .daily-history .segments button{min-height:44px;padding:8px 10px;border:1px solid #eadfe2;border-radius:12px;background:#fff;color:#251b22;font-size:13px;font-weight:700;box-shadow:0 3px 10px #5f293409}
 .daily-history .segments button:hover{border-color:#df9cac;background:#fffafb}
 .daily-history .segments button.chosen{background:#b00c34!important;border-color:#b00c34!important;color:#fff!important;box-shadow:0 4px 12px #b00c3430}
-.daily-history .metrics.history-metrics{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
-.metric-filter{display:grid;gap:2px;justify-items:center;padding:8px 4px;border-radius:10px;border:1px solid transparent;background:transparent;cursor:pointer}
-.metric-filter:hover{background:#fff8fa;border-color:#ebdfe2}
-.metric-filter.is-active{background:#fff0f3;border-color:#d88ea2}
-.metric-filter.is-active small{color:#8d1236}
-.metric-filter.is-active strong{color:#a51037}
+.mode-filter-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mode-filter-card{display:grid;gap:3px;justify-items:center;align-content:center;min-height:64px;padding:10px 6px;border:1px solid #eadfe2;border-radius:14px;background:#fff;color:#251b22;box-shadow:0 3px 10px #5f293409;text-align:center}
+.mode-filter-card:hover{border-color:#df9cac;background:#fffafb}
+.mode-filter-label{font-size:12px;font-weight:700;color:#6d5e67;white-space:nowrap}
+.mode-filter-amount{font-size:15px;font-weight:700;color:#251b22;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mode-filter-card.chosen{background:#b00c34!important;border-color:#b00c34!important;box-shadow:0 4px 12px #b00c3430}
+.mode-filter-card.chosen .mode-filter-label{color:#ffe8ef}
+.mode-filter-card.chosen .mode-filter-amount{color:#fff}
+@media(max-width:380px){.mode-filter-cards{gap:6px}.mode-filter-card{padding:9px 3px;min-height:58px}.mode-filter-label{font-size:11px}.mode-filter-amount{font-size:13.5px}}
 .login{min-height:100dvh;padding:18px 16px;background:radial-gradient(ellipse at 50% 18%,#f9e5eb 0,transparent 62%),#f7f4f4}
 .login .login-card{width:100%;max-width:360px;padding:24px 16px 18px}
 .login-card>h1{font-size:clamp(16px,4.8vw,20px);letter-spacing:.03em}
