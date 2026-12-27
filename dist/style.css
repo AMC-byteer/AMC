@@ -142,8 +142,8 @@ button:active{transform:scale(.97)}
 .new-customer-identity{flex-wrap:wrap}
 .new-customer-identity>label{flex:1 1 180px}
 .loan-profile .customer-avatar{height:124px;width:124px}
-.daily-history .segments{background:none;border:0;box-shadow:none;padding:0;gap:8px;border-radius:0}
-.daily-history .segments button{min-height:36px;padding:5px 8px;border:1px solid #eadfe2;border-radius:10px;background:#fff;color:#251b22;font-size:12px;font-weight:700;box-shadow:0 2px 8px #5f293408}
+.daily-history .segments{background:none;border:0;box-shadow:none;padding:0;gap:8px;border-radius:0;justify-content:center}
+.daily-history .segments button{flex:0 0 auto;min-height:32px;padding:5px 16px;border:1px solid #eadfe2;border-radius:999px;background:#fff;color:#251b22;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px #5f293408}
 .daily-history .segments button:hover{border-color:#df9cac;background:#fffafb}
 .daily-history .segments button.chosen{background:#b00c34!important;border-color:#b00c34!important;color:#fff!important;box-shadow:0 3px 10px #b00c3428}
 .mode-filter-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
