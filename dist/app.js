@@ -235,9 +235,9 @@ function App({onSignOut,setupPasskey,authMessage}){
   }else{
    const results=accounts.filter(a=>a.type===tab&&match({...a,location:accountLocation(a)},term));
    content=[hero(title,h('span',{className:'hero-meta'},h('span',null,h('b',null,'Employee : '),'Harish'),h('span',null,h('b',null,'Sub Employee : '),'Arjun'),h('span',null,h('b',null,'Area : '),'Palakkad')),h('span',{className:'hero-date'},h('span',{'aria-hidden':true},'📅 '),date.toLocaleDateString('en-IN',{dateStyle:'medium'})+' · '+date.toLocaleDateString('en-IN',{weekday:'long'}))),box('actions',...[
-    ['▣','Scan QR','Client / account',()=>{Q('');U('');V('QR');N('')}],
-    ['▤','History',history.filter(r=>r.date===today).length+' today',()=>{D(today);M('All');V('History');N('')}],
-    ['⟳','Queue',pendingSync.length+' saved',()=>{V('Queue');N('');window.scrollTo(0,0)}]
+    ['📷','Scan QR','Client / account',()=>{Q('');U('');V('QR');N('')}],
+    ['📜','History',history.filter(r=>r.date===today).length+' today',()=>{D(today);M('All');V('History');N('')}],
+    ['🔄','Queue',pendingSync.length+' saved',()=>{V('Queue');N('');window.scrollTo(0,0)}]
    ].map(([icon,label,sub,fn])=>h('button',{key:label,onClick:fn},box('actionicon',icon),h('strong',null,label),(label==='History'||label==='Queue')&&h('small',null,sub)))),search(tab==='Loan'?'Name, mobile, customer or loan ID':'Customer, group number or chit ID',tab==='Loan'),term.trim()?(results.length?box('demo-grid',...customerSearchCards(results)):empty('No matching accounts','Try a different name, place, mobile number or ID.')):null,!term.trim()&&box('demo-section',box('demo-heading',h('h2',null,tab==='Loan'?'Demo loan accounts':'Demo chit tickets'),h('small',null,'Fictional records')),...demoLoans.filter(a=>a.type===tab).slice(0,1).map(demoCustomerCard))];
   }
  }else if(tab==='Reports'){
