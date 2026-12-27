@@ -140,7 +140,7 @@ function App({onSignOut,setupPasskey,authMessage}){
    h('span',{className:'account-chevron','aria-hidden':true},'›'));
  });
  const netBadge=h('span',{className:'net-status '+(online?'is-online':'is-offline'),role:'status'},online?'Online':'Offline');
- const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',box('hero-heading-line',h('h1',null,title),(title==='Loan Collection'||title==='Chit Fund')&&netBadge),rightMeta),h('p',null,sub)),(title==='Loan Collection'||title==='Chit Fund')?h('img',{className:'hero-art',src:(title==='Loan Collection'?'loan':'chit')+'-art.png',alt:''}):null);
+ const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',box('hero-heading-line',h('h1',null,title),(title==='Loan Collection'||title==='Chit Fund')&&netBadge),rightMeta),sub&&h('p',null,sub)),(title==='Loan Collection'||title==='Chit Fund')?h('img',{className:'hero-art',src:(title==='Loan Collection'?'loan':'chit')+'-art.png',alt:''}):null);
  const customers=[...new Map(accounts.map(a=>[a.customer,{id:a.customer,name:a.name,mobile:a.mobile}])).values(),...added];
  const reportDate=period==='Weekly'?new Date(date.getFullYear(),date.getMonth(),date.getDate()-date.getDay()+day):period==='Monthly'?new Date(date.getFullYear(),date.getMonth(),day):date;
  const reportDateKey=dayKey(reportDate);
@@ -231,7 +231,7 @@ function App({onSignOut,setupPasskey,authMessage}){
     }):empty('Queue is empty','New collections saved on this device will appear here.')];
   }else if(view==='History'){
    const visible=onDate.filter(r=>mode==='All'||(mode==='GPay'?r.mode!=='Cash':r.mode===mode));
-   content=[hero(title,stamp===today?'Today’s collections':stamp===yesterday?'Yesterday’s collections':new Date(stamp+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' collections'),toggle([[today,'Today'],[yesterday,'Yesterday']],stamp,D),tab==='Loan'&&toggle(['All','Cash','GPay'].map(m=>[m,(m==='GPay'?'Digital':m)+' ('+onDate.filter(r=>m==='All'||(m==='GPay'?r.mode!=='Cash':r.mode===m)).length+')']),mode,M),metrics([['Count',onDate.length],['Total',money(total(onDate))],['Cash',money(total(onDate.filter(r=>r.mode==='Cash')))],['Digital',money(total(onDate.filter(r=>r.mode!=='Cash')))]]),visible.length?transactions(visible):empty('No collections','No records match this selection.')];
+   content=[hero(title,null),toggle([[today,'Today'],[yesterday,'Yesterday']],stamp,D),tab==='Loan'&&toggle(['All','Cash','GPay'].map(m=>[m,(m==='GPay'?'Digital':m)+' ('+onDate.filter(r=>m==='All'||(m==='GPay'?r.mode!=='Cash':r.mode===m)).length+')']),mode,M),metrics([['Count',onDate.length],['Total',money(total(onDate))],['Cash',money(total(onDate.filter(r=>r.mode==='Cash')))],['Digital',money(total(onDate.filter(r=>r.mode!=='Cash')))]]),visible.length?transactions(visible):empty('No collections','No records match this selection.')];
   }else if(view==='QR'){
    content=[hero(title,'QR lookup'),h(QrScanner,{onMatch:value=>{Q(value);U(value);V('');N('')}})];
   }else{
