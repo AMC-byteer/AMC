@@ -93,7 +93,7 @@ header strong{font-size:15px}
 .header-brand{gap:7px}
 .header-brand .header-tagline{font-size:8.5px;letter-spacing:.1em}
 header .signout{font-size:12px;padding:6px 6px;min-height:40px}
-main{flex:1;padding:10px 12px calc(86px + env(safe-area-inset-bottom));gap:10px}
+main{flex:1;align-content:start;padding:10px 12px calc(86px + env(safe-area-inset-bottom));gap:10px}
 nav{max-width:480px;padding:5px 4px max(7px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;user-select:none;-webkit-user-select:none}
 nav button{min-height:52px;font-size:10.5px;gap:2px}
 nav button span{width:40px;height:26px}
@@ -115,6 +115,19 @@ button:active{transform:scale(.97)}
 .actions .actionicon{width:36px;height:36px;font-size:19px;border-radius:11px}
 .actions strong{font-size:12px;letter-spacing:.025em;white-space:nowrap}
 .actions small{font-size:10.5px}
+.customer-directory-hero{align-items:center;padding:12px 13px;gap:10px}
+.customer-directory-hero h1{font-size:clamp(15.5px,4.4vw,19px);margin:0}
+.customer-directory-hero .add-customer{flex:none;min-height:40px;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 10px #c6103a30}
+.customer-directory .metrics{border-radius:14px;padding:10px 6px}
+.customer-directory .search{min-height:50px;border-radius:14px;padding:4px 10px 4px 14px;background:#fff;box-shadow:0 3px 10px #5f29340a}
+.customer-directory .search input{min-height:42px}
+.customer-directory-empty{background:#fff;border:1px solid #eadfe2;border-radius:16px;padding:28px 18px;box-shadow:0 4px 12px #5f293408}
+.customer-directory-empty .lens{width:56px;height:56px;font-size:26px;border-radius:16px;margin-bottom:12px}
+.customer-directory-empty strong{font-size:16px;color:#251b22}
+.customer-directory-empty p{font-size:12.5px;margin-top:6px;line-height:1.45}
+.customer-result-card{border-radius:14px;padding:12px;gap:10px;box-shadow:0 3px 10px #5f293408}
+.customer-result-card .accent{flex:none;min-height:36px;padding:6px 11px;font-size:12px;border-radius:9px;white-space:nowrap}
+.customer-result-card .customer-avatar{width:44px;height:44px}
 .search input,.form input,.form select,.customer-fields textarea,.history-date-picker{font-size:16px}
 .search input{min-height:46px}
 .search .primary,.add-customer,.detailhead button,.form .primary{min-height:46px}

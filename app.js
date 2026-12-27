@@ -327,7 +327,25 @@ function App({onSignOut,setupPasskey,authMessage}){
    ],box('customer-form-actions',h('button',{type:'button',className:'accent',disabled:photoBusy,onClick:()=>{V('');N('')}},'Cancel'),h('button',{className:'primary',disabled:photoBusy},'Save customer')))];
   }else{
    const visible=customers.filter(c=>match({name:c.name,id:c.id,mobile:c.mobile},query));
-   content=[box('customer-directory-toolbar',h('h1',null,'Customer Accounts'),button('+ Add Customer',()=>{V('New');B(0);G({});N('')},'primary add-customer')),search('Name, customer ID or mobile'),query.trim()?visible.length?visible.map(c=>h('article',{className:'record',key:c.id},box('recordline',avatar(c),box('grow',h('strong',null,c.name),h('small',null,c.id))),button('View loans',()=>{openCustomer(c);window.scrollTo(0,0)},'accent'),cards(accounts.filter(a=>a.customer===c.id&&a.type==='Chit Fund')))):empty('No matching customers','Check the ID or try a different name.'):h('p',{className:'customer-directory-hint'},'Search for a customer to view their loans and chits.')];
+   const activeLoans=accounts.filter(a=>a.type==='Loan'&&remaining(a)>0).length;
+   const activeChits=accounts.filter(a=>a.type==='Chit Fund'&&remaining(a)>0).length;
+   content=[
+    box('hero customer-directory-hero',
+     box('grow',h('h1',null,'Customer Accounts'),h('p',null,customers.length+' registered customers')),
+     button('+ Add Customer',()=>{V('New');B(0);G({});N('')},'primary add-customer')),
+    metrics([['Customers',customers.length,'principal'],['Active Loans',activeLoans,'paid'],['Active Chits',activeChits,'balance']]),
+    search('Name, customer ID or mobile'),
+    query.trim()
+     ?(visible.length
+      ?visible.map(c=>h('article',{className:'record customer-result-card',key:c.id},
+       box('recordline',avatar(c),box('grow',h('strong',null,c.name),h('small',null,c.id+' · '+c.mobile),renderLocation(c)),button('View Loans',()=>{openCustomer(c);window.scrollTo(0,0)},'accent')),
+       cards(accounts.filter(a=>a.customer===c.id&&a.type==='Chit Fund'))))
+      :empty('No matching customers','Check the ID or try a different name.'))
+     :box('empty customer-directory-empty',
+      box('lens','👥'),
+      h('strong',null,'Find a Customer'),
+      h('p',null,'Search by name, customer ID, or mobile number to view their loans and chits.'))
+   ];
   }
  }else{
   async function chooseAgentPhoto(event){
