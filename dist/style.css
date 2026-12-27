@@ -82,54 +82,63 @@ input,select,textarea{max-width:100%}
 nav{padding-bottom:max(6px,env(safe-area-inset-bottom))}
 main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
-@media(max-width:600px){
- main{padding-inline:12px;gap:10px}
- .hero{padding:11px 12px;gap:10px;border-radius:14px;align-items:flex-start}
- .hero h1{font-size:clamp(17px,4.8vw,21px);line-height:1.15}
- .hero-title-row{gap:3px 10px}
- .hero-date{font-size:11.5px}
- .hero-meta{gap:3px 10px;font-size:11.5px;margin-top:5px}
- .hero-art{width:46px;height:34px;margin-top:2px}
- .location-line{overflow-wrap:anywhere}
- .demo-profile-card,.loan-profile{padding:16px 12px}
- .loan-profile .customer-avatar{height:116px;width:116px}
- .customer-loan-title,.customer-loan-values{flex-wrap:wrap;gap:6px}
- .transaction{padding:10px}
- .customer-directory-toolbar{flex-wrap:wrap}
- .qr-actions{flex-wrap:wrap}
-}
-
+/* Native mobile-only app shell */
+html,body{overflow-x:clip;background:#eee6e9;overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh}
+#root{min-height:100dvh;max-width:480px;margin-inline:auto;background:#f7f4f4;box-shadow:0 0 40px #3a14201a;position:relative;display:flex;flex-direction:column}
+header,main,nav{width:100%;max-width:480px;margin-inline:auto}
+header{position:sticky;top:0;z-index:10;background:#fffffff2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 12px;gap:6px;user-select:none;-webkit-user-select:none}
+header img{width:32px;height:32px;border-radius:9px}
+header strong{font-size:15px}
+.header-brand{gap:7px}
+.header-brand .header-tagline{font-size:8.5px;letter-spacing:.1em}
+header .signout{font-size:12px;padding:6px 6px;min-height:40px}
+main{flex:1;padding:10px 12px calc(86px + env(safe-area-inset-bottom));gap:10px}
+nav{max-width:480px;padding:5px 4px max(7px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;user-select:none;-webkit-user-select:none}
+nav button{min-height:52px;font-size:10.5px;gap:2px}
+nav button span{width:40px;height:26px}
+button{user-select:none;-webkit-user-select:none;transition:transform .1s ease,background .15s ease,border-color .15s ease}
+button:active{transform:scale(.97)}
+.hero{padding:11px 12px;gap:9px;border-radius:14px;align-items:flex-start}
+.hero h1{font-size:clamp(17px,4.8vw,20px);line-height:1.15}
+.hero-title-row{flex-direction:column;align-items:flex-start;gap:2px}
+.hero-date{font-size:11.5px}
+.hero-meta{gap:3px 10px;font-size:11.5px;margin-top:5px}
+.hero-art{width:44px;height:32px;margin-top:2px}
+.actions{gap:8px}
+.actions button{min-height:78px;padding:10px 4px;border-radius:14px;gap:4px}
+.actions .actionicon{width:36px;height:36px;font-size:19px;border-radius:11px}
+.actions strong{font-size:12px;letter-spacing:.025em;white-space:nowrap}
+.actions small{font-size:10.5px}
+.search input,.form input,.form select,.customer-fields textarea,.history-date-picker{font-size:16px}
+.search input{min-height:46px}
+.search .primary,.add-customer,.detailhead button,.form .primary{min-height:46px}
+.demo-profile-card,.loan-profile{padding:16px 12px;border-radius:18px}
+.location-line{overflow-wrap:anywhere}
+.customer-loan-title,.customer-loan-values{flex-wrap:wrap;gap:6px}
+.transaction{padding:10px}
+.customer-directory-toolbar,.qr-actions{flex-wrap:wrap}
+.new-customer-identity{flex-wrap:wrap}
+.new-customer-identity>label{flex:1 1 180px}
+.loan-profile .customer-avatar{height:124px;width:124px}
+.daily-history .metrics{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px;padding:8px 6px}
+.login{min-height:100dvh;padding:18px 16px;background:radial-gradient(ellipse at 50% 18%,#f9e5eb 0,transparent 62%),#f7f4f4}
+.login .login-card{width:100%;max-width:360px;padding:24px 16px 18px}
+.login-card>h1{font-size:clamp(16px,4.8vw,20px);letter-spacing:.03em}
+.login-card>button{min-height:48px;font-size:13px;letter-spacing:.04em}
 @media(max-width:480px){
- header{padding:8px 10px;gap:6px}
- header img{width:30px;height:30px;border-radius:9px}
- header strong{font-size:14.5px}
- .header-brand{gap:6px}
- .header-brand .header-tagline{font-size:8px;letter-spacing:.1em}
- header .signout{font-size:12px;padding:6px 4px;min-height:36px}
- .hero{padding:10px 11px;gap:8px}
- .hero-title-row{flex-direction:column;align-items:flex-start;gap:2px}
- .hero-art{width:42px;height:30px}
- .actions{gap:6px}
- .actions button{min-height:74px;padding:10px 4px;border-radius:12px;gap:4px}
- .actions .actionicon{width:34px;height:34px;font-size:18px;border-radius:10px}
- .actions strong{font-size:11.5px;letter-spacing:.02em;white-space:nowrap}
- .actions small{font-size:10.5px}
- .daily-history .metrics{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px;padding:8px 6px}
- .new-customer-identity{flex-wrap:wrap}
- .new-customer-identity>label{flex:1 1 180px}
- .login{padding:14px}
- .login .login-card{width:100%;max-width:340px;padding:20px 14px 16px}
- .login-card>h1{font-size:clamp(16px,4.8vw,20px);letter-spacing:.03em}
- .login-card>button{font-size:12.5px;letter-spacing:.04em}
- nav button{font-size:10.5px;padding-inline:2px}
+ html,body{background:#f7f4f4}
+ #root{box-shadow:none;max-width:none}
+ header,main,nav{max-width:none}
 }
-
 @media(max-width:380px){
  header{grid-template-columns:auto 1fr auto;padding-inline:8px}
  .header-brand{grid-column:1 / 3;justify-self:center}
  header .signout{grid-column:3}
- .actions button{min-height:70px;padding:8px 3px}
+ .actions{gap:6px}
+ .actions button{min-height:72px;padding:8px 3px}
  .actions strong{font-size:11px;letter-spacing:.01em}
+ .loan-profile .customer-avatar{height:112px;width:112px}
  .collection-form .payment-options label{font-size:10px;padding-inline:1px}
  .segments button{font-size:11px;padding-inline:2px}
  .history-dates{flex-wrap:wrap}
