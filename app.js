@@ -81,7 +81,8 @@ async function customerPhoto(file){
 }
 function App({onSignOut,setupPasskey,authMessage}){
  const [opened,openAccount]=S(null),[customer,openCustomer]=S(null),[historyView,setHistoryView]=S(false),[scheduleOffset,setScheduleOffset]=S(0),[paymentAmount,setPaymentAmount]=S(''),[reportOrigin,setReportOrigin]=S(false);
- const [tab,T]=S('Loan'),[view,V]=S(''),[query,Q]=S(''),[term,U]=S(''),[stamp,D]=S(today),[mode,M]=S('All'),[type,Y]=S('Chit Fund'),[period,P]=S('Weekly'),[day,J]=S(date.getDay()),[status,F]=S('Pending'),[rows,R]=S(readRows),[added,A]=S(()=>load('amc-v2-customers',[])),[notice,N]=S(''),[step,B]=S(0),[draft,G]=S({}),[photoBusy,setPhotoBusy]=S(false),[geo,H]=S(''),[agentPhoto,setAgentPhoto]=S(()=>load('amc-agent-photo',null));
+ const [tab,T]=S('Loan'),[view,V]=S(''),[query,Q]=S(''),[term,U]=S(''),[stamp,D]=S(today),[mode,M]=S('All'),[type,Y]=S('Chit Fund'),[period,P]=S('Weekly'),[day,J]=S(date.getDay()),[status,F]=S('Pending'),[rows,R]=S(readRows),[added,A]=S(()=>load('amc-v2-customers',[])),[notice,N]=S(''),[step,B]=S(0),[draft,G]=S({}),[photoBusy,setPhotoBusy]=S(false),[geo,H]=S(''),[agentPhoto,setAgentPhoto]=S(()=>load('amc-agent-photo',null)),[online,setOnline]=S(()=>navigator.onLine);
+ React.useEffect(()=>{const sync=()=>setOnline(navigator.onLine);window.addEventListener('online',sync);window.addEventListener('offline',sync);return ()=>{window.removeEventListener('online',sync);window.removeEventListener('offline',sync)}},[]);
  const total=list=>list.reduce((sum,r)=>sum+r.amount,0);
  const remaining=a=>a.target-total(rows.filter(r=>r.account===a.id));
  const match=(item,text)=>Object.values(item).join(' ').toLowerCase().includes(text.trim().toLowerCase());
@@ -138,7 +139,8 @@ function App({onSignOut,setupPasskey,authMessage}){
    box('account-amount',h('strong',null,money(balance)),h('small',{className:state==='Overdue'?'account-overdue':''},state)),
    h('span',{className:'account-chevron','aria-hidden':true},'›'));
  });
- const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',h('h1',null,title),rightMeta),h('p',null,sub)),(title==='Loan Collection'||title==='Chit Fund')?h('img',{className:'hero-art',src:(title==='Loan Collection'?'loan':'chit')+'-art.png',alt:''}):null);
+ const netBadge=h('span',{className:'net-status '+(online?'is-online':'is-offline'),role:'status'},online?'Online':'Offline');
+ const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',box('hero-heading-line',h('h1',null,title),(title==='Loan Collection'||title==='Chit Fund')&&netBadge),rightMeta),h('p',null,sub)),(title==='Loan Collection'||title==='Chit Fund')?h('img',{className:'hero-art',src:(title==='Loan Collection'?'loan':'chit')+'-art.png',alt:''}):null);
  const customers=[...new Map(accounts.map(a=>[a.customer,{id:a.customer,name:a.name,mobile:a.mobile}])).values(),...added];
  const reportDate=period==='Weekly'?new Date(date.getFullYear(),date.getMonth(),date.getDate()-date.getDay()+day):period==='Monthly'?new Date(date.getFullYear(),date.getMonth(),day):date;
  const reportDateKey=dayKey(reportDate);
