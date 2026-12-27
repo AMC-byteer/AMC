@@ -231,7 +231,7 @@ function App({onSignOut,setupPasskey,authMessage}){
     }):empty('Queue is empty','New collections saved on this device will appear here.')];
   }else if(view==='History'){
    const visible=onDate.filter(r=>mode==='All'||(mode==='GPay'?r.mode!=='Cash':r.mode===mode));
-   content=[hero(title,'Today’s collections · '+date.toLocaleDateString('en-IN',{dateStyle:'medium'})),tab==='Loan'&&toggle(['All','Cash','GPay'].map(m=>[m,(m==='GPay'?'Digital':m)+' ('+onDate.filter(r=>m==='All'||(m==='GPay'?r.mode!=='Cash':r.mode===m)).length+')']),mode,M),metrics([['Count',onDate.length],['Total',money(total(onDate))],['Cash',money(total(onDate.filter(r=>r.mode==='Cash')))],['Digital',money(total(onDate.filter(r=>r.mode!=='Cash')))]]),visible.length?transactions(visible):empty('No collections','No records match this selection.')];
+   content=[hero(title,stamp===today?'Today’s collections':stamp===yesterday?'Yesterday’s collections':new Date(stamp+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' collections'),toggle([[today,'Today'],[yesterday,'Yesterday']],stamp,D),tab==='Loan'&&toggle(['All','Cash','GPay'].map(m=>[m,(m==='GPay'?'Digital':m)+' ('+onDate.filter(r=>m==='All'||(m==='GPay'?r.mode!=='Cash':r.mode===m)).length+')']),mode,M),metrics([['Count',onDate.length],['Total',money(total(onDate))],['Cash',money(total(onDate.filter(r=>r.mode==='Cash')))],['Digital',money(total(onDate.filter(r=>r.mode!=='Cash')))]]),visible.length?transactions(visible):empty('No collections','No records match this selection.')];
   }else if(view==='QR'){
    content=[hero(title,'QR lookup'),h(QrScanner,{onMatch:value=>{Q(value);U(value);V('');N('')}})];
   }else{
