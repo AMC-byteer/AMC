@@ -39,7 +39,9 @@ const demoLoans=[
  ['CF-209','Isha Nair','CUS-111','V31-4-5',60000,100,'Weekly',0],
  ['LN-110','Anil Rao','CUS-112','Business loan',20000,200,'Weekly',0],
  ['LN-111','Diya Das','CUS-113','Personal loan',10000,100,'Weekly',0],
- ['LN-112','Rohan Sen','CUS-114','Personal loan',10000,100,'Weekly',0]
+ ['LN-112','Rohan Sen','CUS-114','Personal loan',10000,100,'Weekly',0],
+ ['LN-113','Nila Joseph','CUS-106','Gold loan',25000,250,'Weekly',0],
+ ['LN-114','Nila Joseph','CUS-106','Vehicle loan',40000,400,'Monthly',2]
 ].map(([id,name,customer,plan,target,rate,period,overdue])=>({
  id,name,customer,plan,target,rate,period,overdue,
  type:id.startsWith('LN')?'Loan':'Chit Fund',
@@ -54,10 +56,12 @@ const demoPayments=[
  ['CF-204',300,'Cash',0],['CF-205',400,'GPay',0],['CF-206',600,'Cash',0],
  ['CF-207',500,'UPI',1],['CF-204',200,'Cash',1],
  ['LN-104',38000,'Cash',5],['LN-105',3000,'Cash',7],['LN-106',10400,'Cash',8],
- ['LN-108',13200,'Bank',9],['CF-204',15100,'Cash',6],['CF-205',5600,'Cash',7],['CF-208',18000,'Bank',20]
+ ['LN-108',13200,'Bank',9],['CF-204',15100,'Cash',6],['CF-205',5600,'Cash',7],['CF-208',18000,'Bank',20],
+ ['LN-113',5000,'Cash',6],['LN-114',8000,'UPI',10]
 ].map(([account,amount,mode,ago],i)=>({id:(account.startsWith('LN')?'COL-DEMO-':'CHIT/DEMO/')+(i+1),account,amount,mode,date:daysAgo(ago)}));
 const demoDividends={'CF-204':{amount:600,days:6},'CF-205':{amount:400,days:2},'CF-206':{amount:900,days:3}};
-const avatar=person=>person.photo?h('img',{className:'customer-avatar',src:person.photo,alt:''}):h('img',{className:'customer-avatar',src:'avatar-'+(Number((person.customer??person.id).slice(-3))%6||0)+'.png',alt:''});
+const demoPhotos={'CUS-106':'customer-nila.jpg'};
+const avatar=person=>{const src=person.photo??demoPhotos[person.customer??person.id];return h('img',{className:'customer-avatar',src:src??('avatar-'+(Number((person.customer??person.id).slice(-3))%6||0)+'.png'),alt:''})};
 const seed=[{id:'COL-101',account:'LN-101',amount:350,mode:'Cash',date:today},{id:'CHIT/COL/201',account:'CF-201',amount:600,mode:'GPay',date:today},{id:'COL-102',account:'LN-102',amount:200,mode:'GPay',date:yesterday}];
 function load(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 function readRows(){const saved=load('amc-v2-rows',seed);const known=new Set(saved.map(row=>row.id));return [...saved,...demoPayments.filter(row=>!known.has(row.id))].sort((a,b)=>b.date.localeCompare(a.date))}
@@ -98,9 +102,27 @@ function App({onSignOut,setupPasskey,authMessage}){
   'CUS-107':['Velanthavalam','Moolathara'],'CUS-108':['Chittur','Nallepilly'],
   'CUS-109':['Kollengode','Pudunagaram'],'CUS-110':['Palakkad','Olavakkode']
  };
- const accountLocation=a=>(loanAreas[a.customer]??[]).join(' · ');
+ const accountLocation=a=>(loanAreas[a.customer??a.id]??[]).join(' · ');
+ const renderLocation=a=>{
+  const [area,subArea]=loanAreas[a.customer??a.id]??[];
+  if(!area&&!subArea)return null;
+  return [
+   area&&h('small',{key:'area',className:'location-line'},h('b',{className:'location-label'},'Area : '),area),
+   subArea&&h('small',{key:'sub',className:'location-line'},h('b',{className:'location-label'},'Sub Area : '),subArea)
+  ];
+ };
  const customerSearchCards=list=>list.map(a=>h('button',{type:'button',className:'account-row loan-search-row',key:a.id,onClick:()=>{openCustomer({id:a.customer,name:a.name,mobile:a.mobile});N('');window.scrollTo(0,0)}},
-  avatar(a),box('account-name',h('strong',null,a.name),h('small',null,accountLocation(a)),h('small',{className:'loan-mobile'},a.mobile),h('small',{className:'loan-ids'},[a.customer,a.group,a.id].filter(Boolean).join(' · ')))));
+  avatar(a),box('account-name',h('strong',null,a.name),renderLocation(a),h('small',{className:'loan-mobile'},a.mobile),h('small',{className:'loan-ids'},[a.customer,a.group,a.id].filter(Boolean).join(' · ')))));
+ const weeklyDays={ 'LN-102':2,'LN-104':4,'LN-105':1,'LN-108':4,'LN-110':0,'LN-111':0,'LN-112':0,'LN-113':4,'CF-201':2,'CF-204':4,'CF-206':4,'CF-209':5 };
+ const monthlyDays={'LN-101':3,'LN-106':10,'LN-114':10,'CF-202':3,'CF-205':10};
+ const weekDayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ const renderCollectionDay=a=>{
+  const label=a.period==='Weekly'&&weeklyDays[a.id]!=null?'Weekly ('+weekDayNames[weeklyDays[a.id]]+')':a.period==='Monthly'&&monthlyDays[a.id]!=null?'Monthly (Day '+monthlyDays[a.id]+')':a.period??'';
+  return label?h('small',{className:'location-line'},h('b',{className:'location-label'},'Collection Day : '),label):null;
+ };
+ const activeAccountCount=a=>accounts.filter(item=>item.customer===a.customer&&item.type===a.type&&remaining(item)>0).length;
+ const demoCustomerCard=a=>h('button',{type:'button',className:'record loan-profile demo-profile-card',key:a.id,onClick:()=>{openCustomer({id:a.customer,name:a.name,mobile:a.mobile});N('');window.scrollTo(0,0)}},
+  avatar(a),h('strong',null,a.name),h('strong',{className:'profile-customer-id'},a.customer),renderLocation(a),h('small',null,a.mobile),renderCollectionDay(a),box('profile-ids',h('span',{className:'pill'},(a.type==='Loan'?'LOAN : ':'CHIT : ')+activeAccountCount(a))));
  const customerAccountList=list=>box('customer-loans',...list.map(a=>{
   const balance=remaining(a);
   return h('button',{type:'button',className:'customer-loan',key:a.id,onClick:()=>showAccount(a)},
@@ -116,10 +138,8 @@ function App({onSignOut,setupPasskey,authMessage}){
    box('account-amount',h('strong',null,money(balance)),h('small',{className:state==='Overdue'?'account-overdue':''},state)),
    h('span',{className:'account-chevron','aria-hidden':true},'›'));
  });
- const hero=(title,sub)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',h('h1',null,title),h('p',null,sub)),(title==='Loan Collection'||title==='Chit Fund')?h('img',{className:'hero-art',src:(title==='Loan Collection'?'loan':'chit')+'-art.png',alt:''}):null);
+ const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',h('h1',null,title),rightMeta),h('p',null,sub)),(title==='Loan Collection'||title==='Chit Fund')?h('img',{className:'hero-art',src:(title==='Loan Collection'?'loan':'chit')+'-art.png',alt:''}):null);
  const customers=[...new Map(accounts.map(a=>[a.customer,{id:a.customer,name:a.name,mobile:a.mobile}])).values(),...added];
- const weeklyDays={ 'LN-102':2,'LN-104':4,'LN-105':1,'LN-108':4,'LN-110':0,'LN-111':0,'LN-112':0,'CF-201':2,'CF-204':4,'CF-206':4,'CF-209':5 };
- const monthlyDays={'LN-101':3,'LN-106':10,'CF-202':3,'CF-205':10};
  const reportDate=period==='Weekly'?new Date(date.getFullYear(),date.getMonth(),date.getDate()-date.getDay()+day):period==='Monthly'?new Date(date.getFullYear(),date.getMonth(),day):date;
  const reportDateKey=dayKey(reportDate);
  const report=accounts.filter(a=>a.type===type&&a.period===period&&(
@@ -171,7 +191,7 @@ function App({onSignOut,setupPasskey,authMessage}){
     box('schedule',h('table',null,h('caption',null,'Installment schedule'),h('thead',null,h('tr',null,...['Day','Scheduled date','Installment','Paid'].map(x=>h('th',{scope:'col'},x)))),h('tbody',null,...Array.from({length:Math.min(12,duration-scheduleOffset)},(_,index)=>{const i=index+scheduleOffset;const d=new Date(date.getFullYear(),date.getMonth(),date.getDate()+i-6);return h('tr',{key:i},h('td',null,i+1),h('td',null,dayKey(d)),h('td',null,money(Math.min(installment,opened.target-i*installment))),h('td',null,money(Math.max(0,Math.min(installment,paid-i*installment)))))}))),box('schedule-controls',scheduleOffset>0&&button('Previous',()=>setSchedulePage(schedulePage-1),'accent'),h('small',null,(scheduleOffset+1)+'–'+Math.min(scheduleOffset+12,duration)+' of '+duration),scheduleOffset+12<duration&&button('Next',()=>setSchedulePage(schedulePage+1),'accent')))];
   }
   return [heading,
-   h('article',{className:'record loan-profile'},avatar(opened),h('strong',null,opened.name),h('small',null,accountLocation(opened)),h('small',null,opened.mobile),box('profile-ids',h('span',null,[opened.customer,opened.group,opened.id].filter(Boolean).join(' · ')),h('span',{className:'pill'},opened.period))),
+   h('article',{className:'record loan-profile'},avatar(opened),h('strong',null,opened.name),h('strong',{className:'profile-customer-id'},opened.customer),renderLocation(opened),h('small',null,opened.mobile),renderCollectionDay(opened),box('profile-ids',h('span',null,[opened.group,opened.id].filter(Boolean).join(' · ')),h('span',{className:'pill'},opened.period))),
    overdue>0&&balance>0&&box('warning',h('strong',null,overdue+' days overdue'),h('span',null,'Pending collection '+money(pending))),
    h('h2',null,opened.plan??(loan?'Loan summary':'Chit summary')),
    metrics([[loan?'Loan amount':'Chit amount',money(opened.target),'principal'],['Total paid',money(paid),'paid'],['Remaining balance',money(balance),balance?(overdue>0?'overdue':'balance'):'paid']]),
@@ -195,7 +215,7 @@ function App({onSignOut,setupPasskey,authMessage}){
  else if(customer){
   const loanList=tab!=='Chit Fund';
   const linked=accounts.filter(a=>a.customer===customer.id&&a.type===(loanList?'Loan':'Chit Fund'));
-  content=[box('detailhead account-toolbar',backButton('Back to search',()=>openCustomer(null)),h('h1',null,loanList?'Customer loans':'Chit Accounts & Tickets')),h('article',{className:'record customer-overview'},avatar(customer),box('grow',h('strong',null,customer.name),h('small',null,(loanAreas[customer.id]??[]).join(' · ')),h('small',null,customer.mobile+' · '+customer.id))),linked.length?customerAccountList(linked):empty('No active accounts','This customer has no active accounts in this section.')];
+  content=[box('detailhead account-toolbar',backButton('Back to search',()=>openCustomer(null)),h('h1',null,loanList?'Customer loans':'Chit Accounts & Tickets')),h('article',{className:'record customer-overview'},avatar(customer),box('grow',h('strong',null,customer.name),renderLocation(customer),h('small',null,customer.mobile+' · '+customer.id))),linked.length?customerAccountList(linked):empty('No active accounts','This customer has no active accounts in this section.')];
  }else if(tab==='Loan'||tab==='Chit Fund'){
   const title=tab==='Loan'?'Loan Collection':'Chit Fund';
   if(view==='Queue'){
@@ -214,11 +234,11 @@ function App({onSignOut,setupPasskey,authMessage}){
    content=[hero(title,'QR lookup'),h(QrScanner,{onMatch:value=>{Q(value);U(value);V('');N('')}})];
   }else{
    const results=accounts.filter(a=>a.type===tab&&match({...a,location:accountLocation(a)},term));
-   content=[hero(title,'Field collections · '+date.toLocaleDateString('en-IN',{dateStyle:'medium'})),box('actions',...[
+   content=[hero(title,h('span',{className:'hero-meta'},h('span',null,h('b',null,'Employee : '),'Harish'),h('span',null,h('b',null,'Sub Employee : '),'Arjun'),h('span',null,h('b',null,'Area : '),'Palakkad')),h('span',{className:'hero-date'},h('span',{'aria-hidden':true},'📅 '),date.toLocaleDateString('en-IN',{dateStyle:'medium'})+' · '+date.toLocaleDateString('en-IN',{weekday:'long'}))),box('actions',...[
     ['▣','Scan QR','Client / account',()=>{Q('');U('');V('QR');N('')}],
     ['▤','History',history.filter(r=>r.date===today).length+' today',()=>{D(today);M('All');V('History');N('')}],
     ['⟳','Queue',pendingSync.length+' saved',()=>{V('Queue');N('');window.scrollTo(0,0)}]
-   ].map(([icon,label,sub,fn])=>h('button',{key:label,onClick:fn},box('actionicon',icon),h('strong',null,label),(label==='History'||label==='Queue')&&h('small',null,sub)))),search(tab==='Loan'?'Name, mobile, customer or loan ID':'Customer, group number or chit ID',tab==='Loan'),term.trim()?(results.length?box('demo-grid',...customerSearchCards(results)):empty('No matching accounts','Try a different name, place, mobile number or ID.')):null,!term.trim()&&box('demo-section',box('demo-heading',h('h2',null,tab==='Loan'?'Demo loan accounts':'Demo chit tickets'),h('small',null,'Fictional records')),box('demo-grid',...customerSearchCards(demoLoans.filter(a=>a.type===tab).slice(0,3))))];
+   ].map(([icon,label,sub,fn])=>h('button',{key:label,onClick:fn},box('actionicon',icon),h('strong',null,label),(label==='History'||label==='Queue')&&h('small',null,sub)))),search(tab==='Loan'?'Name, mobile, customer or loan ID':'Customer, group number or chit ID',tab==='Loan'),term.trim()?(results.length?box('demo-grid',...customerSearchCards(results)):empty('No matching accounts','Try a different name, place, mobile number or ID.')):null,!term.trim()&&box('demo-section',box('demo-heading',h('h2',null,tab==='Loan'?'Demo loan accounts':'Demo chit tickets'),h('small',null,'Fictional records')),...demoLoans.filter(a=>a.type===tab).slice(0,1).map(demoCustomerCard))];
   }
  }else if(tab==='Reports'){
   content=[hero(type+' Reports',period==='Older'?'Scheduled recovery':reportDate.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})),toggle([['Chit Fund','Chit Fund'],['Loan','Loan']],type,Y),toggle([['Weekly','Weekly'],['Monthly','Monthly'],['Older',type==='Loan'?'Old Loans':'Old Group']],period,value=>{P(value);J(value==='Weekly'?date.getDay():date.getDate())}),period!=='Older'&&box('daystrip',...(period==='Weekly'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:Array.from({length:31},(_,i)=>i+1)).map((label,i)=>{const value=period==='Weekly'?i:label;return button(label,()=>J(value),day===value?'chosen':'')})),metrics([[type==='Loan'?'Total loans':'Total chits',report.length],['Target / due',money(report.reduce((sum,entry)=>sum+entry.due,0)),'overdue'],['Collected',money(report.reduce((sum,entry)=>sum+entry.collected,0)),'paid']]),toggle(['Pending','Collected','All'].map(s=>[s,s+' ('+report.filter(entry=>inReportStatus(entry,s)).length+')']),status,F),search('Search within report'),reportVisible.length?reportCards(reportVisible):empty('No matching accounts','Choose a different day, schedule or status.')];
@@ -342,7 +362,7 @@ function App({onSignOut,setupPasskey,authMessage}){
   ];
 
  }
- return h(React.Fragment,null,h('header',null,h('img',{src:'amc.jpg',alt:'AMC'}),box('grow',h('strong',null,'AMC Chits'),h('small',null,'Collections workspace')),h('button',{type:'button',className:'signout',disabled:photoBusy,onClick:onSignOut},'Sign out')),h('main',{className:opened&&historyView?'daywise-history':view==='History'?'daily-history':tab==='Reports'&&!opened?'reports-view':tab==='Customer'&&!customer&&!opened&&view!=='New'?'customer-directory':tab==='Profile'?'agent-profile':undefined},notice&&h('p',{role:'status',className:'notice'},notice),...content.flat(Infinity)),h('nav',{'aria-label':'Main navigation'},...tabs.map((t,i)=>h('button',{key:t,disabled:photoBusy,onClick:()=>switchTab(t),'aria-current':tab===t?'page':undefined},h('span',{'aria-hidden':true},navIcon(i)),t))));
+ return h(React.Fragment,null,h('header',null,box('header-brand',h('img',{src:'amc.jpg',alt:'AMC'}),box('',h('strong',null,'AMC Chits'),h('span',{className:'brand-tagline header-tagline'},'Growth is life'))),h('button',{type:'button',className:'signout',disabled:photoBusy,onClick:onSignOut},'Sign out')),h('main',{className:opened&&historyView?'daywise-history':view==='History'?'daily-history':tab==='Reports'&&!opened?'reports-view':tab==='Customer'&&!customer&&!opened&&view!=='New'?'customer-directory':tab==='Profile'?'agent-profile':undefined},notice&&h('p',{role:'status',className:'notice'},notice),...content.flat(Infinity)),h('nav',{'aria-label':'Main navigation'},...tabs.map((t,i)=>h('button',{key:t,disabled:photoBusy,onClick:()=>switchTab(t),'aria-current':tab===t?'page':undefined},h('span',{'aria-hidden':true},navIcon(i)),t))));
 }
 
 function QrScanner({onMatch}){
@@ -477,11 +497,12 @@ function SignIn(){
  if(signed)return h(App,{onSignOut:()=>{setSigned(false);setMessage('');window.scrollTo(0,0)},setupPasskey:()=>{if(!busy)deviceSignIn(true)},authMessage:message});
  return h('main',{className:'login'},h('section',{className:'record login-card'},
   h('img',{src:'amc.jpg',alt:'AMC',width:54,height:54}),
+  h('span',{className:'brand-tagline'},'Growth is life'),
   h('h1',null,'Sign in to AMC Chits'),
   h('p',null,'Collections workspace'),
   h('button',{type:'button',className:'primary',disabled:busy,onClick:()=>deviceSignIn(!enrolled,true)},busy?'Waiting for device…':enrolled?'Unlock with Face ID':'Set up Face ID unlock'),
   !enrolled&&h('button',{type:'button',className:'accent',disabled:busy,onClick:()=>{setMessage('');setSigned(true)}},'Open demo'),
-  h('small',null,canUsePasskey?'Your device chooses face recognition, fingerprint, or screen lock.':'Face ID unlock needs HTTPS or localhost. The offline file supports demo mode.'),
+  h('small',null,canUsePasskey?'Your device chooses face recognition, password, or face lock.':'Face ID unlock needs HTTPS or localhost. The offline file supports demo mode.'),
   message&&h('p',{role:'status',className:'notice'},message)
  ));
 }
