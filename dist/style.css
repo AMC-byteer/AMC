@@ -146,7 +146,12 @@ button:active{transform:scale(.97)}
 .daily-history .segments button{min-height:44px;padding:8px 10px;border:1px solid #eadfe2;border-radius:12px;background:#fff;color:#251b22;font-size:13px;font-weight:700;box-shadow:0 3px 10px #5f293409}
 .daily-history .segments button:hover{border-color:#df9cac;background:#fffafb}
 .daily-history .segments button.chosen{background:#b00c34!important;border-color:#b00c34!important;color:#fff!important;box-shadow:0 4px 12px #b00c3430}
-.daily-history .metrics{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px;padding:8px 6px}
+.daily-history .metrics.history-metrics{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+.metric-filter{display:grid;gap:2px;justify-items:center;padding:8px 4px;border-radius:10px;border:1px solid transparent;background:transparent;cursor:pointer}
+.metric-filter:hover{background:#fff8fa;border-color:#ebdfe2}
+.metric-filter.is-active{background:#fff0f3;border-color:#d88ea2}
+.metric-filter.is-active small{color:#8d1236}
+.metric-filter.is-active strong{color:#a51037}
 .login{min-height:100dvh;padding:18px 16px;background:radial-gradient(ellipse at 50% 18%,#f9e5eb 0,transparent 62%),#f7f4f4}
 .login .login-card{width:100%;max-width:360px;padding:24px 16px 18px}
 .login-card>h1{font-size:clamp(16px,4.8vw,20px);letter-spacing:.03em}

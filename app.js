@@ -231,7 +231,13 @@ function App({onSignOut,setupPasskey,authMessage}){
     }):empty('Queue is empty','New collections saved on this device will appear here.')];
   }else if(view==='History'){
    const visible=onDate.filter(r=>mode==='All'||(mode==='GPay'?r.mode!=='Cash':r.mode===mode));
-   content=[hero(title,null),toggle([[today,'Today'],[yesterday,'Yesterday']],stamp,D),tab==='Loan'&&toggle(['All','Cash','GPay'].map(m=>[m,(m==='GPay'?'Digital':m)+' ('+onDate.filter(r=>m==='All'||(m==='GPay'?r.mode!=='Cash':r.mode===m)).length+')']),mode,M),metrics([['Count',onDate.length],['Total',money(total(onDate))],['Cash',money(total(onDate.filter(r=>r.mode==='Cash')))],['Digital',money(total(onDate.filter(r=>r.mode!=='Cash')))]]),visible.length?transactions(visible):empty('No collections','No records match this selection.')];
+   const metricFilter=(label,value,target)=>h('button',{type:'button',key:label,className:'metric-filter'+(mode===target?' is-active':''),'aria-pressed':mode===target,onClick:()=>M(target)},h('small',null,label),h('strong',null,value));
+   const historyMetrics=box('metrics history-metrics',
+    metricFilter('Count',visible.length,'All'),
+    metricFilter('Total',money(total(visible)),'All'),
+    metricFilter('Cash',money(total(onDate.filter(r=>r.mode==='Cash'))),'Cash'),
+    metricFilter('Digital',money(total(onDate.filter(r=>r.mode!=='Cash'))),'GPay'));
+   content=[hero(title,null),toggle([[today,'Today'],[yesterday,'Yesterday']],stamp,D),tab==='Loan'&&toggle(['All','Cash','GPay'].map(m=>[m,(m==='GPay'?'Digital':m)+' ('+onDate.filter(r=>m==='All'||(m==='GPay'?r.mode!=='Cash':r.mode===m)).length+')']),mode,M),historyMetrics,visible.length?transactions(visible):empty('No collections','No records match this selection.')];
   }else if(view==='QR'){
    content=[hero(title,'QR lookup'),h(QrScanner,{onMatch:value=>{Q(value);U(value);V('');N('')}})];
   }else{
