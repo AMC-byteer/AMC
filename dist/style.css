@@ -157,6 +157,9 @@ button:active{transform:scale(.97)}
 .mode-filter-card.chosen .mode-filter-amount{color:#fff}
 .transaction{grid-template-columns:18px 30px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 10px}
 .transaction-num{font-size:12px;font-weight:700;color:#8c6e79;text-align:center;font-variant-numeric:tabular-nums}
+.transaction-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;min-width:0}
+.transaction-code{font-size:13px;font-weight:700;color:#251b22;font-variant-numeric:tabular-nums;white-space:nowrap}
+.transaction-name{font-size:13.5px;font-weight:500;color:#3d2f36;overflow-wrap:anywhere}
 @media(max-width:380px){.mode-filter-cards{gap:5px}.mode-filter-card{padding:5px 2px;min-height:44px}.mode-filter-label{font-size:10.5px}.mode-filter-amount{font-size:12.5px}}
 .login{min-height:100dvh;padding:18px 16px;background:radial-gradient(ellipse at 50% 18%,#f9e5eb 0,transparent 62%),#f7f4f4}
 .login .login-card{width:100%;max-width:360px;padding:24px 16px 18px}

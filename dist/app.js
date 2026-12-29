@@ -163,7 +163,7 @@ function App({onSignOut,setupPasskey,authMessage}){
    return h('article',{className:'transaction',key:row.id},
     h('span',{className:'transaction-num','aria-hidden':true},i+1),
     h('span',{className:'transaction-icon','aria-hidden':true},row.mode==='Cash'?'₹':'✓'),
-    box('transaction-main',h('strong',null,account.name),h('small',null,row.id+' · '+account.id),row.remarks&&h('small',null,row.remarks)),
+    box('transaction-main',box('transaction-title',h('strong',{className:'transaction-code'},account.customer),h('span',{className:'transaction-name'},account.name)),h('small',null,account.id),row.remarks&&h('small',null,row.remarks)),
     box('transaction-value',h('strong',null,money(row.amount)),h('small',null,row.mode+' · '+day),isLocal(row)&&h('span',{className:'transaction-status'},'Saved locally')));
   }));
  }
