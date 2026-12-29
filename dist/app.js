@@ -155,7 +155,7 @@ function App({onSignOut,setupPasskey,authMessage}){
   h('span',{className:'hero-sync-icon','aria-hidden':true},'↻'),
   h('span',null,syncing?'Syncing…':pendingSync.length?'Sync ('+pendingSync.length+')':'Sync'));
  const netBadge=h('span',{className:'net-status '+(online?'is-online':'is-offline'),role:'status'},online?'Online':'Offline');
- const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',box('hero-heading-line',h('h1',null,title),(title==='Loan Collection'||title==='Chit Fund')&&netBadge),rightMeta),sub&&h('p',null,sub)),(title==='Loan Collection'||title==='Chit Fund')?box('hero-side',h('img',{className:'hero-art',src:(title==='Loan Collection'?'loan':'chit')+'-art.png',alt:''}),syncBtn):null);
+ const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',box('hero-heading-line',h('h1',null,title),(title==='Loan Collection'||title==='Chit Fund')&&netBadge),rightMeta),sub&&h('p',null,sub)),(title==='Loan Collection'||title==='Chit Fund')?box('hero-side',syncBtn):null);
  const customers=[...new Map(accounts.map(a=>[a.customer,{id:a.customer,name:a.name,mobile:a.mobile}])).values(),...added];
  const reportDate=period==='Weekly'?new Date(date.getFullYear(),date.getMonth(),date.getDate()-date.getDay()+day):period==='Monthly'?new Date(date.getFullYear(),date.getMonth(),day):date;
  const reportDateKey=dayKey(reportDate);
