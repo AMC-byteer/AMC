@@ -387,11 +387,12 @@ function App({onSignOut,setupPasskey,authMessage}){
     setting('Face verification','Requires the connected staff service.'),
     setting('Official face photos','Requires the connected staff service.')),
    h('section',{className:'record agent-settings'},h('h2',null,'Location'),
-    setting('Current location',geo||'Location is requested when you refresh.',button('Refresh',refreshLocation,'accent')))
+    setting('Current location',geo||'Location is requested when you refresh.',button('Refresh',refreshLocation,'accent'))),
+   h('button',{type:'button',className:'profile-signout',disabled:photoBusy,onClick:onSignOut},'Sign out')
   ];
 
  }
- return h(React.Fragment,null,h('header',null,box('header-brand',h('img',{src:'amc.jpg',alt:'AMC'}),box('',h('strong',null,'AMC Chits'),h('span',{className:'brand-tagline header-tagline'},'Growth is life'))),h('button',{type:'button',className:'signout',disabled:photoBusy,onClick:onSignOut},'Sign out')),h('main',{className:opened&&historyView?'daywise-history':view==='History'?'daily-history':tab==='Reports'&&!opened?'reports-view':tab==='Customer'&&!customer&&!opened&&view!=='New'?'customer-directory':tab==='Profile'?'agent-profile':undefined},notice&&h('p',{role:'status',className:'notice'},notice),...content.flat(Infinity)),h('nav',{'aria-label':'Main navigation'},...tabs.map((t,i)=>h('button',{key:t,disabled:photoBusy,onClick:()=>switchTab(t),'aria-current':tab===t?'page':undefined},h('span',{'aria-hidden':true},navIcon(i)),t))));
+ return h(React.Fragment,null,h('header',null,box('header-brand',h('img',{src:'amc.jpg',alt:'AMC'}),box('',h('strong',null,'AMC Chits'),h('span',{className:'brand-tagline header-tagline'},'Growth is life')))),h('main',{className:opened&&historyView?'daywise-history':view==='History'?'daily-history':tab==='Reports'&&!opened?'reports-view':tab==='Customer'&&!customer&&!opened&&view!=='New'?'customer-directory':tab==='Profile'?'agent-profile':undefined},notice&&h('p',{role:'status',className:'notice'},notice),...content.flat(Infinity)),h('nav',{'aria-label':'Main navigation'},...tabs.map((t,i)=>h('button',{key:t,disabled:photoBusy,onClick:()=>switchTab(t),'aria-current':tab===t?'page':undefined},h('span',{'aria-hidden':true},navIcon(i)),t))));
 }
 
 function QrScanner({onMatch}){
