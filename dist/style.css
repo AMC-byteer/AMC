@@ -147,6 +147,8 @@ button:active{transform:scale(.97)}
 .demo-profile-card,.loan-profile{padding:16px 12px;border-radius:18px}
 .location-line{overflow-wrap:anywhere}
 .customer-loan-title,.customer-loan-values{flex-wrap:wrap;gap:6px}
+.customer-loan-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;width:100%}
+.loan-received-col{text-align:center}
 .transaction{padding:10px}
 .customer-directory-toolbar,.qr-actions{flex-wrap:wrap}
 .new-customer-identity{flex-wrap:wrap}

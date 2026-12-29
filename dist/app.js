@@ -126,10 +126,13 @@ function App({onSignOut,setupPasskey,authMessage}){
  const demoCustomerCard=a=>h('button',{type:'button',className:'record loan-profile demo-profile-card',key:a.id,onClick:()=>{openCustomer({id:a.customer,name:a.name,mobile:a.mobile});N('');window.scrollTo(0,0)}},
   avatar(a),h('strong',null,a.name),h('strong',{className:'profile-customer-id'},a.customer),renderLocation(a),h('small',null,a.mobile),renderCollectionDay(a),box('profile-ids',h('span',{className:'pill'},(a.type==='Loan'?'LOAN : ':'CHIT : ')+activeAccountCount(a))));
  const customerAccountList=list=>box('customer-loans',...list.map(a=>{
-  const balance=remaining(a);
+  const balance=remaining(a), paid=a.target-balance;
   return h('button',{type:'button',className:'customer-loan',key:a.id,onClick:()=>showAccount(a)},
    box('customer-loan-title',h('strong',null,[a.group,a.id].filter(Boolean).join(' · ')),h('span',{className:'loan-state '+(balance?'loan-open':'loan-closed')},balance?'Open':'Closed')),
-   box('customer-loan-values',box('',h('small',null,a.type==='Loan'?'Loan amount':'Chit amount'),h('strong',null,money(a.target))),box('',h('small',null,'Balance'),h('strong',{className:balance?'loan-balance':'loan-settled'},money(balance)))));
+   box('customer-loan-values',
+    box('',h('small',null,a.type==='Loan'?'Loan amount':'Chit amount'),h('strong',null,money(a.target))),
+    box('loan-received-col',h('small',null,'Received'),h('strong',{className:'loan-settled'},money(paid))),
+    box('',h('small',null,'Balance'),h('strong',{className:balance?'loan-balance':'loan-settled'},money(balance)))));
  }));
  const cards=list=>list.map(a=>{
   const balance=remaining(a);
