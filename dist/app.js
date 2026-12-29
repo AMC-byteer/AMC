@@ -160,7 +160,7 @@ function App({onSignOut,setupPasskey,authMessage}){
  function transactions(entries){
   return box('transaction-list',...entries.map((row,i)=>{
    const account=accounts.find(a=>a.id===row.account);
-   const day=new Date(row.date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+   const day=new Date(row.date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
    return h('article',{className:'transaction',key:row.id},
     h('span',{className:'transaction-num','aria-hidden':true},i+1),
     h('span',{className:'transaction-icon','aria-hidden':true},row.mode==='Cash'?'₹':'✓'),
