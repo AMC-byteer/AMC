@@ -155,6 +155,15 @@ button:active{transform:scale(.97)}
 .new-customer-identity{flex-wrap:wrap}
 .new-customer-identity>label{flex:1 1 180px}
 .loan-profile .customer-avatar{height:124px;width:124px}
+.loan-profile.loan-profile-compact{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;text-align:left;justify-items:stretch;gap:12px;padding:10px 12px;border-radius:14px}
+.loan-profile.loan-profile-compact .customer-avatar{width:64px;height:64px;margin:0;border:2px solid #fff;box-shadow:0 0 0 1px #ebdce0,0 3px 10px #5f293410}
+.loan-profile-body{display:grid;gap:2px;min-width:0}
+.loan-profile-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.loan-profile-top>strong{font-size:15.5px;line-height:1.2}
+.loan-profile.loan-profile-compact .profile-customer-id{font-size:13px;color:#9e1033;letter-spacing:.02em}
+.loan-profile.loan-profile-compact small{font-size:11.5px;line-height:1.28}
+.loan-profile.loan-profile-compact .profile-ids{justify-content:flex-start;margin-top:2px;gap:6px;font-size:11.5px}
+.loan-profile.loan-profile-compact .profile-ids .pill{padding:2px 8px;font-size:10.5px}
 .daily-history .segments{background:none;border:0;box-shadow:none;padding:0;gap:8px;border-radius:0;justify-content:flex-start}
 .history-date-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px}
 .history-staff{font-size:12px;font-weight:600;color:#5a3d49;white-space:nowrap}

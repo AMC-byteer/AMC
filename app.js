@@ -213,7 +213,14 @@ function App({onSignOut,setupPasskey,authMessage}){
     box('schedule',h('table',null,h('caption',null,'Installment schedule'),h('thead',null,h('tr',null,...['Day','Scheduled date','Installment','Paid'].map(x=>h('th',{scope:'col'},x)))),h('tbody',null,...Array.from({length:Math.min(12,duration-scheduleOffset)},(_,index)=>{const i=index+scheduleOffset;const d=new Date(date.getFullYear(),date.getMonth(),date.getDate()+i-6);return h('tr',{key:i},h('td',null,i+1),h('td',null,dayKey(d)),h('td',null,money(Math.min(installment,opened.target-i*installment))),h('td',null,money(Math.max(0,Math.min(installment,paid-i*installment)))))}))),box('schedule-controls',scheduleOffset>0&&button('Previous',()=>setSchedulePage(schedulePage-1),'accent'),h('small',null,(scheduleOffset+1)+'–'+Math.min(scheduleOffset+12,duration)+' of '+duration),scheduleOffset+12<duration&&button('Next',()=>setSchedulePage(schedulePage+1),'accent')))];
   }
   return [heading,
-   h('article',{className:'record loan-profile'},avatar(opened),h('strong',null,opened.name),h('strong',{className:'profile-customer-id'},opened.customer),renderLocation(opened),h('small',null,opened.mobile),renderCollectionDay(opened),box('profile-ids',h('span',null,[opened.group,opened.id].filter(Boolean).join(' · ')),h('span',{className:'pill'},opened.period))),
+   h('article',{className:'record loan-profile loan-profile-compact'},
+    avatar(opened),
+    box('loan-profile-body',
+     box('loan-profile-top',h('strong',null,opened.name),h('strong',{className:'profile-customer-id'},opened.customer)),
+     renderLocation(opened),
+     h('small',null,opened.mobile),
+     renderCollectionDay(opened),
+     box('profile-ids',h('span',null,[opened.group,opened.id].filter(Boolean).join(' · ')),h('span',{className:'pill'},opened.period)))),
    overdue>0&&balance>0&&box('warning',h('strong',null,overdue+' days overdue'),h('span',null,'Pending collection '+money(pending))),
    h('h2',null,opened.plan??(loan?'Loan summary':'Chit summary')),
    metrics([[loan?'Loan amount':'Chit amount',money(opened.target),'principal'],['Total paid',money(paid),'paid'],['Remaining balance',money(balance),balance?(overdue>0?'overdue':'balance'):'paid']]),
