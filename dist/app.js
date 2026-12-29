@@ -125,10 +125,11 @@ function App({onSignOut,setupPasskey,authMessage}){
  const activeAccountCount=a=>accounts.filter(item=>item.customer===a.customer&&item.type===a.type&&remaining(item)>0).length;
  const demoCustomerCard=a=>h('button',{type:'button',className:'record loan-profile demo-profile-card',key:a.id,onClick:()=>{openCustomer({id:a.customer,name:a.name,mobile:a.mobile});N('');window.scrollTo(0,0)}},
   avatar(a),h('strong',null,a.name),h('strong',{className:'profile-customer-id'},a.customer),renderLocation(a),h('small',null,a.mobile),renderCollectionDay(a),box('profile-ids',h('span',{className:'pill'},(a.type==='Loan'?'LOAN : ':'CHIT : ')+activeAccountCount(a))));
+ const eyeIcon=()=>h('svg',{width:13,height:13,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z'}),h('circle',{cx:12,cy:12,r:3}));
  const customerAccountList=list=>box('customer-loans',...list.map(a=>{
   const balance=remaining(a), paid=a.target-balance;
   return h('button',{type:'button',className:'customer-loan',key:a.id,onClick:()=>showAccount(a)},
-   box('customer-loan-title',h('strong',null,[a.group,a.id].filter(Boolean).join(' · ')),h('span',{className:'loan-state '+(balance?'loan-open':'loan-closed')},balance?'Open':'Closed')),
+   box('customer-loan-title',h('strong',null,[a.group,a.id].filter(Boolean).join(' · ')),h('span',{className:'loan-state '+(balance?'loan-open':'loan-closed')},balance?eyeIcon():null,balance?'Open':'Closed')),
    box('customer-loan-values',
     box('',h('small',null,a.type==='Loan'?'Loan amount':'Chit amount'),h('strong',null,money(a.target))),
     box('loan-received-col',h('small',null,'Received'),h('strong',{className:'loan-settled'},money(paid))),
