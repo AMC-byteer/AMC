@@ -82,7 +82,7 @@ async function customerPhoto(file){
 }
 function App({onSignOut,setupPasskey,authMessage}){
  const [opened,openAccount]=S(null),[customer,openCustomer]=S(null),[historyView,setHistoryView]=S(false),[scheduleOffset,setScheduleOffset]=S(0),[paymentAmount,setPaymentAmount]=S(''),[reportOrigin,setReportOrigin]=S(false);
- const [tab,T]=S('Loan'),[view,V]=S(''),[query,Q]=S(''),[term,U]=S(''),[stamp,D]=S(today),[mode,M]=S('All'),[type,Y]=S('Chit Fund'),[period,P]=S('Weekly'),[day,J]=S(date.getDay()),[status,F]=S('Pending'),[rows,R]=S(readRows),[added,A]=S(()=>load('amc-v2-customers',[])),[notice,N]=S(''),[step,B]=S(0),[draft,G]=S({}),[photoBusy,setPhotoBusy]=S(false),[geo,H]=S(''),[agentPhoto,setAgentPhoto]=S(()=>load('amc-agent-photo',null)),[online,setOnline]=S(()=>navigator.onLine);
+ const [tab,T]=S('Loan'),[view,V]=S(''),[query,Q]=S(''),[term,U]=S(''),[stamp,D]=S(today),[mode,M]=S('All'),[type,Y]=S('Chit Fund'),[period,P]=S('Weekly'),[day,J]=S(date.getDay()),[status,F]=S('Pending'),[rows,R]=S(readRows),[added,A]=S(()=>load('amc-v2-customers',[])),[notice,N]=S(''),[step,B]=S(0),[draft,G]=S({}),[photoBusy,setPhotoBusy]=S(false),[geo,H]=S(''),[agentPhoto,setAgentPhoto]=S(()=>load('amc-agent-photo',null)),[online,setOnline]=S(()=>navigator.onLine),[syncing,setSyncing]=S(false);
  React.useEffect(()=>{const sync=()=>setOnline(navigator.onLine);window.addEventListener('online',sync);window.addEventListener('offline',sync);return ()=>{window.removeEventListener('online',sync);window.removeEventListener('offline',sync)}},[]);
  const total=list=>list.reduce((sum,r)=>sum+r.amount,0);
  const remaining=a=>a.target-total(rows.filter(r=>r.account===a.id));
@@ -140,8 +140,22 @@ function App({onSignOut,setupPasskey,authMessage}){
    box('account-amount',h('strong',null,money(balance)),h('small',{className:state==='Overdue'?'account-overdue':''},state)),
    h('span',{className:'account-chevron','aria-hidden':true},'›'));
  });
+ function runSync(){
+  if(syncing)return;
+  if(!navigator.onLine){N('You are offline. Reconnect to sync '+pendingSync.length+' saved record(s).');return}
+  setSyncing(true);N('');
+  R(readRows());
+  navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{});
+  setTimeout(()=>{
+   setSyncing(false);
+   N(pendingSync.length?'Local data refreshed. Server sync requires a connected AMC backend ('+pendingSync.length+' saved locally).':'All caught up — no pending offline collections.');
+  },500);
+ }
+ const syncBtn=h('button',{type:'button',className:'hero-sync'+(syncing?' is-syncing':''),disabled:syncing,onClick:runSync,'aria-label':'Sync offline collections'},
+  h('span',{className:'hero-sync-icon','aria-hidden':true},'↻'),
+  h('span',null,syncing?'Syncing…':pendingSync.length?'Sync ('+pendingSync.length+')':'Sync'));
  const netBadge=h('span',{className:'net-status '+(online?'is-online':'is-offline'),role:'status'},online?'Online':'Offline');
- const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',box('hero-heading-line',h('h1',null,title),(title==='Loan Collection'||title==='Chit Fund')&&netBadge),rightMeta),sub&&h('p',null,sub)),(title==='Loan Collection'||title==='Chit Fund')?h('img',{className:'hero-art',src:(title==='Loan Collection'?'loan':'chit')+'-art.png',alt:''}):null);
+ const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',box('hero-heading-line',h('h1',null,title),(title==='Loan Collection'||title==='Chit Fund')&&netBadge),rightMeta),sub&&h('p',null,sub)),(title==='Loan Collection'||title==='Chit Fund')?box('hero-side',h('img',{className:'hero-art',src:(title==='Loan Collection'?'loan':'chit')+'-art.png',alt:''}),syncBtn):null);
  const customers=[...new Map(accounts.map(a=>[a.customer,{id:a.customer,name:a.name,mobile:a.mobile}])).values(),...added];
  const reportDate=period==='Weekly'?new Date(date.getFullYear(),date.getMonth(),date.getDate()-date.getDay()+day):period==='Monthly'?new Date(date.getFullYear(),date.getMonth(),day):date;
  const reportDateKey=dayKey(reportDate);
