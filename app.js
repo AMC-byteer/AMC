@@ -129,7 +129,7 @@ function App({onSignOut,setupPasskey,authMessage}){
  const customerAccountList=list=>box('customer-loans',...list.map(a=>{
   const balance=remaining(a), paid=a.target-balance;
   return h('button',{type:'button',className:'customer-loan',key:a.id,onClick:()=>showAccount(a)},
-   box('customer-loan-title',h('strong',null,[a.group,a.id].filter(Boolean).join(' · ')),h('span',{className:'loan-state '+(balance?'loan-open':'loan-closed')},balance?eyeIcon():null,balance?'Open':'Closed')),
+   box('customer-loan-title',h('strong',null,[a.group,a.id].filter(Boolean).join(' · ')),h('span',{className:'loan-state '+(balance?'loan-open':'loan-closed')},balance?eyeIcon():null,balance?'View':'Closed')),
    box('customer-loan-values',
     box('',h('small',null,a.type==='Loan'?'Loan amount':'Chit amount'),h('strong',null,money(a.target))),
     box('loan-received-col',h('small',null,'Received'),h('strong',{className:'loan-settled'},money(paid))),
