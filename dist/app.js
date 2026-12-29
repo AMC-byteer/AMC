@@ -17,54 +17,55 @@ const dayKey=d=>d.toLocaleDateString('en-CA');
 const today=dayKey(date), yesterday=dayKey(new Date(date.getFullYear(),date.getMonth(),date.getDate()-1));
 const money=n=>'₹'+n.toLocaleString('en-IN');
 const accounts=[
- {id:'LN-101',name:'Asha Rao',customer:'CUS-101',mobile:'9000000101',type:'Loan',target:1200,period:'Monthly'},
- {id:'LN-102',name:'Ravi Menon',customer:'CUS-102',mobile:'9000000102',type:'Loan',target:850,period:'Weekly'},
+ {id:'PH3',name:'Asha Rao',customer:'CUS-101',mobile:'9000000101',type:'Loan',target:1200,period:'Monthly'},
+ {id:'PH2',name:'Ravi Menon',customer:'CUS-102',mobile:'9000000102',type:'Loan',target:850,period:'Weekly'},
  {id:'CF-201',name:'Asha Rao',customer:'CUS-101',mobile:'9000000101',type:'Chit Fund',target:2000,period:'Weekly'},
  {id:'CF-202',name:'Leela Das',customer:'CUS-103',mobile:'9000000103',type:'Chit Fund',target:1600,period:'Monthly'},
  {id:'CF-203',name:'Samir Roy',customer:'CUS-104',mobile:'9000000104',type:'Chit Fund',target:900,period:'Older'},
- {id:'LN-103',name:'Maya Sen',customer:'CUS-105',mobile:'9000000105',type:'Loan',target:750,period:'Older'}
+ {id:'PH5',name:'Maya Sen',customer:'CUS-105',mobile:'9000000105',type:'Loan',target:750,period:'Older'}
 ];
 const demoLoans=[
- ['LN-104','Nila Joseph','CUS-106','Business loan',50000,500,'Weekly',4],
- ['LN-105','Kiran Das','CUS-107','Personal loan',15000,150,'Weekly',18],
- ['LN-106','Tara Shah','CUS-108','Business loan',20000,200,'Monthly',0],
- ['LN-107','Dev Kumar','CUS-109','Personal loan',18000,180,'Older',0],
- ['LN-109','Nila Joseph','CUS-106','Personal loan',12000,120,'Older',0],
- ['LN-108','Mira Thomas','CUS-110','Business loan',30000,300,'Weekly',6],
+ ['PH4','Nila Joseph','CUS-106','Business loan',50000,500,'Weekly',4],
+ ['PH9','Kiran Das','CUS-107','Personal loan',15000,150,'Weekly',18],
+ ['PH10','Tara Shah','CUS-108','Business loan',20000,200,'Monthly',0],
+ ['PH7','Dev Kumar','CUS-109','Personal loan',18000,180,'Older',0],
+ ['PH6','Nila Joseph','CUS-106','Personal loan',12000,120,'Older',0],
+ ['PH8','Mira Thomas','CUS-110','Business loan',30000,300,'Weekly',6],
  ['CF-204','Nila Joseph','CUS-106','W23-3',60000,100,'Weekly',3],
  ['CF-205','Kiran Das','CUS-107','V67-15-18',40000,200,'Monthly',0],
  ['CF-206','Tara Shah','CUS-108','W22-19',30000,300,'Weekly',0],
  ['CF-207','Dev Kumar','CUS-109','V44-15-19',25000,250,'Older',0],
  ['CF-208','Nila Joseph','CUS-106','W18-7',18000,150,'Older',0],
  ['CF-209','Isha Nair','CUS-111','V31-4-5',60000,100,'Weekly',0],
- ['LN-110','Anil Rao','CUS-112','Business loan',20000,200,'Weekly',0],
- ['LN-111','Diya Das','CUS-113','Personal loan',10000,100,'Weekly',0],
- ['LN-112','Rohan Sen','CUS-114','Personal loan',10000,100,'Weekly',0],
- ['LN-113','Nila Joseph','CUS-106','Gold loan',25000,250,'Weekly',0],
- ['LN-114','Nila Joseph','CUS-106','Vehicle loan',40000,400,'Monthly',2]
+ ['PH11','Anil Rao','CUS-112','Business loan',20000,200,'Weekly',0],
+ ['PH12','Diya Das','CUS-113','Personal loan',10000,100,'Weekly',0],
+ ['PH13','Rohan Sen','CUS-114','Personal loan',10000,100,'Weekly',0],
+ ['PH14','Nila Joseph','CUS-106','Gold loan',25000,250,'Weekly',0],
+ ['PH15','Nila Joseph','CUS-106','Vehicle loan',40000,400,'Monthly',2]
 ].map(([id,name,customer,plan,target,rate,period,overdue])=>({
  id,name,customer,plan,target,rate,period,overdue,
- type:id.startsWith('LN')?'Loan':'Chit Fund',
+ type:id.startsWith('CF')?'Chit Fund':'Loan',
  group:id.startsWith('CF')?plan:'',
  mobile:'9000000'+customer.slice(-3)
 }));
 accounts.push(...demoLoans);
 const daysAgo=days=>dayKey(new Date(date.getFullYear(),date.getMonth(),date.getDate()-days));
 const demoPayments=[
- ['LN-104',500,'Cash',0],['LN-105',150,'Cash',0],['LN-106',200,'GPay',0],
- ['LN-109',12000,'Bank',14],['LN-107',18000,'Bank',1],['LN-108',300,'UPI',1],['LN-105',450,'Cash',1],
+ ['PH4',500,'Cash',0],['PH9',150,'Cash',0],['PH10',200,'GPay',0],
+ ['PH6',12000,'Bank',14],['PH7',18000,'Bank',1],['PH8',300,'UPI',1],['PH9',450,'Cash',1],
  ['CF-204',300,'Cash',0],['CF-205',400,'GPay',0],['CF-206',600,'Cash',0],
  ['CF-207',500,'UPI',1],['CF-204',200,'Cash',1],
- ['LN-104',38000,'Cash',5],['LN-105',3000,'Cash',7],['LN-106',10400,'Cash',8],
- ['LN-108',13200,'Bank',9],['CF-204',15100,'Cash',6],['CF-205',5600,'Cash',7],['CF-208',18000,'Bank',20],
- ['LN-113',5000,'Cash',6],['LN-114',8000,'UPI',10]
-].map(([account,amount,mode,ago],i)=>({id:(account.startsWith('LN')?'COL-DEMO-':'CHIT/DEMO/')+(i+1),account,amount,mode,date:daysAgo(ago)}));
+ ['PH4',38000,'Cash',5],['PH9',3000,'Cash',7],['PH10',10400,'Cash',8],
+ ['PH8',13200,'Bank',9],['CF-204',15100,'Cash',6],['CF-205',5600,'Cash',7],['CF-208',18000,'Bank',20],
+ ['PH14',5000,'Cash',6],['PH15',8000,'UPI',10]
+].map(([account,amount,mode,ago],i)=>({id:(account.startsWith('CF')?'CHIT/DEMO/':'COL-DEMO-')+(i+1),account,amount,mode,date:daysAgo(ago)}));
 const demoDividends={'CF-204':{amount:600,days:6},'CF-205':{amount:400,days:2},'CF-206':{amount:900,days:3}};
 const demoPhotos={'CUS-106':'customer-nila.jpg'};
 const avatar=person=>{const src=person.photo??demoPhotos[person.customer??person.id];return h('img',{className:'customer-avatar',src:src??('avatar-'+(Number((person.customer??person.id).slice(-3))%6||0)+'.png'),alt:''})};
-const seed=[{id:'COL-101',account:'LN-101',amount:350,mode:'Cash',date:today},{id:'CHIT/COL/201',account:'CF-201',amount:600,mode:'GPay',date:today},{id:'COL-102',account:'LN-102',amount:200,mode:'GPay',date:yesterday}];
+const legacyLoanIds={'LN-101':'PH3','LN-102':'PH2','LN-103':'PH5','LN-104':'PH4','LN-105':'PH9','LN-106':'PH10','LN-107':'PH7','LN-108':'PH8','LN-109':'PH6','LN-110':'PH11','LN-111':'PH12','LN-112':'PH13','LN-113':'PH14','LN-114':'PH15'};
+const seed=[{id:'COL-101',account:'PH3',amount:350,mode:'Cash',date:today},{id:'CHIT/COL/201',account:'CF-201',amount:600,mode:'GPay',date:today},{id:'COL-102',account:'PH2',amount:200,mode:'GPay',date:yesterday}];
 function load(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
-function readRows(){const saved=load('amc-v2-rows',seed);const known=new Set(saved.map(row=>row.id));return [...saved,...demoPayments.filter(row=>!known.has(row.id))].sort((a,b)=>b.date.localeCompare(a.date))}
+function readRows(){const saved=load('amc-v2-rows',seed).map(row=>legacyLoanIds[row.account]?{...row,account:legacyLoanIds[row.account]}:row);const known=new Set(saved.map(row=>row.id));return [...saved,...demoPayments.filter(row=>!known.has(row.id))].sort((a,b)=>b.date.localeCompare(a.date))}
 async function customerPhoto(file){
  if(file.type&&!file.type.startsWith('image/'))throw Error('Choose an image file.');
  const image=await createImageBitmap(file);
@@ -114,8 +115,8 @@ function App({onSignOut,setupPasskey,authMessage}){
  };
  const customerSearchCards=list=>list.map(a=>h('button',{type:'button',className:'account-row loan-search-row',key:a.id,onClick:()=>{openCustomer({id:a.customer,name:a.name,mobile:a.mobile});N('');window.scrollTo(0,0)}},
   avatar(a),box('account-name',h('strong',null,a.name),renderLocation(a),h('small',{className:'loan-mobile'},a.mobile),h('small',{className:'loan-ids'},[a.customer,a.group,a.id].filter(Boolean).join(' · ')))));
- const weeklyDays={ 'LN-102':2,'LN-104':4,'LN-105':1,'LN-108':4,'LN-110':0,'LN-111':0,'LN-112':0,'LN-113':4,'CF-201':2,'CF-204':4,'CF-206':4,'CF-209':5 };
- const monthlyDays={'LN-101':3,'LN-106':10,'LN-114':10,'CF-202':3,'CF-205':10};
+ const weeklyDays={ 'PH2':2,'PH4':4,'PH9':1,'PH8':4,'PH11':0,'PH12':0,'PH13':0,'PH14':4,'CF-201':2,'CF-204':4,'CF-206':4,'CF-209':5 };
+ const monthlyDays={'PH3':3,'PH10':10,'PH15':10,'CF-202':3,'CF-205':10};
  const weekDayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
  const renderCollectionDay=a=>{
   const label=a.period==='Weekly'&&weeklyDays[a.id]!=null?'Weekly ('+weekDayNames[weeklyDays[a.id]]+')':a.period==='Monthly'&&monthlyDays[a.id]!=null?'Monthly (Day '+monthlyDays[a.id]+')':a.period??'';
@@ -169,7 +170,7 @@ function App({onSignOut,setupPasskey,authMessage}){
  }
  const accountRows=opened?rows.filter(r=>r.account===opened.id):[];
  const installment=opened?(opened.rate??Math.ceil(opened.target/12)):0;
- const overdue=opened?.overdue??(opened?.id==='LN-102'||opened?.id==='CF-202'?3:0);
+ const overdue=opened?.overdue??(opened?.id==='PH2'||opened?.id==='CF-202'?3:0);
  const pending=opened?Math.min(remaining(opened),installment*Math.max(1,overdue)):0;
  function detailBack(){if(historyView){setHistoryView(false)}else{openAccount(null);}window.scrollTo(0,0)}
  function savePayment(e){
@@ -401,7 +402,7 @@ function QrScanner({onMatch}){
  match.current=onMatch;
  function accept(value,fromQr=true){
   const input=value.trim();
-  const key=fromQr?(input.match(/\b(?:CUS|LN|CF)-\d+\b/i)?.[0]??input):input;
+  const key=fromQr?(input.match(/\b(?:(?:CUS|LN|CF)-\d+|PH\d+)\b/i)?.[0]??input):input;
   if(!key||finished.current)return;
   finished.current=true;match.current(key);
  }
