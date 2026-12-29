@@ -232,7 +232,7 @@ function App({onSignOut,setupPasskey,authMessage}){
  if(opened){content=accountDetail()}
  else if(customer){
   const loanList=tab!=='Chit Fund';
-  const linked=accounts.filter(a=>a.customer===customer.id&&a.type===(loanList?'Loan':'Chit Fund'));
+  const linked=accounts.filter(a=>a.customer===customer.id&&a.type===(loanList?'Loan':'Chit Fund')&&remaining(a)>0);
   content=[box('detailhead account-toolbar',backButton('Back to search',()=>openCustomer(null)),h('h1',null,loanList?'Customer loans':'Chit Accounts & Tickets')),h('article',{className:'record customer-overview'},avatar(customer),box('grow',h('strong',null,customer.name),renderLocation(customer),h('small',null,customer.mobile+' · '+customer.id))),linked.length?customerAccountList(linked):empty('No active accounts','This customer has no active accounts in this section.')];
  }else if(tab==='Loan'||tab==='Chit Fund'){
   const title=tab==='Loan'?'Loan Collection':'Chit Fund';
