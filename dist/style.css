@@ -175,8 +175,8 @@ button:active{transform:scale(.97)}
 .loan-dates-metrics small{font-size:11px;line-height:1.2}
 .loan-dates-metrics strong{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .loan-dates-metrics>div:last-child small,.loan-dates-metrics>div:last-child strong{color:#b20c37}
-.loan-balance-meta{grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
-.loan-balance-meta>div:last-child{text-align:right}
+.loan-balance-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;border:0;background:none;box-shadow:none;align-items:stretch}
+.loan-balance-meta>div,.loan-balance-meta>div+div,.loan-balance-meta>div:last-child{background:#fff;border:1px solid #eadfe2;border-radius:12px;padding:10px 6px;text-align:center;box-shadow:0 2px 8px #5f293408;display:grid;gap:2px;justify-items:center}
 .loan-balance-meta .loan-settled{color:#087149}
 .loan-balance-meta .loan-balance{color:#87520e}
 .loan-balance-meta .loan-principal-val{color:#284579}
