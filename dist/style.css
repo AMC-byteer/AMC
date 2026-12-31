@@ -182,10 +182,10 @@ button:active{transform:scale(.97)}
 .loan-balance-meta .loan-principal-val{color:#284579}
 .loan-balance-meta .meta-days{font-size:11px;font-weight:700;color:#6d5e67;margin-top:2px;font-variant-numeric:tabular-nums}
 .loan-balance-meta .meta-days.pending-value{color:#ab163b}
-.overdue-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.overdue-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:14px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .overdue-bar.is-overdue{background:#fff0f2;color:#9e1033;border:1px solid #f2bdc9}
 .overdue-bar.is-clear{background:#e6f6ee;color:#087149;border:1px solid #b8e3cd}
-.overdue-bar-days,.overdue-bar-amount{font-size:15px;font-weight:800;white-space:nowrap}
+.overdue-bar-days,.overdue-bar-amount{font-size:24px;font-weight:800;line-height:1.15;white-space:nowrap}
 @media(max-width:380px){.loan-dates-metrics strong{font-size:11.5px}.loan-dates-metrics small{font-size:10px}}
 .daily-history .segments{background:none;border:0;box-shadow:none;padding:0;gap:8px;border-radius:0;justify-content:flex-start}
 .history-date-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px}
