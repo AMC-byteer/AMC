@@ -268,7 +268,7 @@ function App({onSignOut,setupPasskey,authMessage}){
  else if(customer){
   const loanList=tab!=='Chit Fund';
   const linked=accounts.filter(a=>a.customer===customer.id&&a.type===(loanList?'Loan':'Chit Fund')&&remaining(a)>0);
-  content=[box('detailhead account-toolbar',backButton('Back to search',()=>openCustomer(null)),h('h1',null,loanList?'Customer loans':'Chit Accounts & Tickets')),h('article',{className:'record customer-overview'},avatar(customer),box('grow',box('loan-profile-top',h('strong',{className:'profile-customer-id'},customer.id),h('strong',null,customer.name)),renderLocation(customer),h('small',{className:'location-line'},h('b',{className:'location-label'},'Mob : '),customer.mobile))),linked.length?customerAccountList(linked):empty('No active accounts','This customer has no active accounts in this section.')];
+  content=[box('detailhead account-toolbar',backButton('Back to search',()=>openCustomer(null)),box('toolbar-heading',h('h1',null,loanList?'Customer loans':'Chit Accounts & Tickets'),netBadge)),h('article',{className:'record customer-overview'},avatar(customer),box('grow',box('loan-profile-top',h('strong',{className:'profile-customer-id'},customer.id),h('strong',null,customer.name)),renderLocation(customer),h('small',{className:'location-line'},h('b',{className:'location-label'},'Mob : '),customer.mobile))),linked.length?customerAccountList(linked):empty('No active accounts','This customer has no active accounts in this section.')];
  }else if(tab==='Loan'||tab==='Chit Fund'){
   const title=tab==='Loan'?'Loan Collection':'Chit Fund';
   if(view==='Queue'){
