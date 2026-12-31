@@ -40,7 +40,7 @@ const demoLoans=[
  ['PH11','Anil Rao','CUS-112','Business loan',20000,200,'Weekly',0],
  ['PH12','Diya Das','CUS-113','Personal loan',10000,100,'Weekly',0],
  ['PH13','Rohan Sen','CUS-114','Personal loan',10000,100,'Weekly',0],
- ['PH14','Nila Joseph','CUS-106','Gold loan',25000,250,'Weekly',0],
+ ['PH14','Nila Joseph','CUS-106','Gold loan',25000,250,'Daily',0],
  ['PH15','Nila Joseph','CUS-106','Vehicle loan',40000,400,'Monthly',2]
 ].map(([id,name,customer,plan,target,rate,period,overdue])=>({
  id,name,customer,plan,target,rate,period,overdue,
@@ -115,7 +115,7 @@ function App({onSignOut,setupPasskey,authMessage}){
  };
  const customerSearchCards=list=>list.map(a=>h('button',{type:'button',className:'account-row loan-search-row',key:a.id,onClick:()=>{openCustomer({id:a.customer,name:a.name,mobile:a.mobile});N('');window.scrollTo(0,0)}},
   avatar(a),box('account-name',h('strong',null,a.name),renderLocation(a),h('small',{className:'loan-mobile'},a.mobile),h('small',{className:'loan-ids'},[a.customer,a.group,a.id].filter(Boolean).join(' · ')))));
- const weeklyDays={ 'PH2':2,'PH4':4,'PH9':1,'PH8':4,'PH11':0,'PH12':0,'PH13':0,'PH14':4,'CF-201':2,'CF-204':4,'CF-206':4,'CF-209':5 };
+ const weeklyDays={ 'PH2':2,'PH4':4,'PH9':1,'PH8':4,'PH11':0,'PH12':0,'PH13':0,'CF-201':2,'CF-204':4,'CF-206':4,'CF-209':5 };
  const monthlyDays={'PH3':3,'PH10':10,'PH15':10,'CF-202':3,'CF-205':10};
  const weekDayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
  const renderCollectionDay=a=>{
@@ -130,6 +130,7 @@ function App({onSignOut,setupPasskey,authMessage}){
   const balance=remaining(a), paid=a.target-balance;
   return h('button',{type:'button',className:'customer-loan',key:a.id,onClick:()=>showAccount(a)},
    box('customer-loan-title',h('strong',null,[a.group,a.id].filter(Boolean).join(' · ')),h('span',{className:'loan-state '+(balance?'loan-open':'loan-closed')},balance?eyeIcon():null,balance?'View':'Closed')),
+   box('customer-loan-day',renderCollectionDay(a)),
    box('customer-loan-values',
     box('',h('small',null,a.type==='Loan'?'Loan amount':'Chit amount'),h('strong',null,money(a.target))),
     box('loan-received-col',h('small',null,'Received'),h('strong',{className:'loan-settled'},money(paid))),
@@ -212,6 +213,10 @@ function App({onSignOut,setupPasskey,authMessage}){
       ...(loan?[]:[['Dividend amount',money(demoDividends[opened.id]?.amount??0),'dividend'],['Dividend days',demoDividends[opened.id]?.days??0,'dividend']])]))),
     box('schedule',h('table',null,h('caption',null,'Installment schedule'),h('thead',null,h('tr',null,...['Day','Scheduled date','Installment','Paid'].map(x=>h('th',{scope:'col'},x)))),h('tbody',null,...Array.from({length:Math.min(12,duration-scheduleOffset)},(_,index)=>{const i=index+scheduleOffset;const d=new Date(date.getFullYear(),date.getMonth(),date.getDate()+i-6);return h('tr',{key:i},h('td',null,i+1),h('td',null,dayKey(d)),h('td',null,money(Math.min(installment,opened.target-i*installment))),h('td',null,money(Math.max(0,Math.min(installment,paid-i*installment)))))}))),box('schedule-controls',scheduleOffset>0&&button('Previous',()=>setSchedulePage(schedulePage-1),'accent'),h('small',null,(scheduleOffset+1)+'–'+Math.min(scheduleOffset+12,duration)+' of '+duration),scheduleOffset+12<duration&&button('Next',()=>setSchedulePage(schedulePage+1),'accent')))];
   }
+  const fmtDate=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const startDate=new Date(date.getFullYear(),date.getMonth(),date.getDate()-covered);
+  const endDate=new Date(date.getFullYear(),date.getMonth(),date.getDate()+(duration-covered));
+  const lastPaidDate=accountRows[0]?.date?fmtDate(new Date(accountRows[0].date+'T12:00:00')):'No payments';
   return [heading,
    h('article',{className:'record loan-profile loan-profile-compact'},
     avatar(opened),
@@ -225,9 +230,15 @@ function App({onSignOut,setupPasskey,authMessage}){
     h('span',{className:'pill loan-id-pill'},opened.period)),
    overdue>0&&balance>0&&box('warning',h('strong',null,overdue+' days overdue'),h('span',null,'Pending collection '+money(pending))),
    h('h2',null,opened.plan??(loan?'Loan summary':'Chit summary')),
-   metrics([[loan?'Loan amount':'Chit amount',money(opened.target),'principal'],['Total paid',money(paid),'paid'],['Remaining balance',money(balance),balance?(overdue>0?'overdue':'balance'):'paid']]),
-   metrics([['Daily rate',money(installment)],['Covered days',covered],['Remaining days',duration-covered]]),
-   h('article',{className:'record collection-meta'},box('',h('small',null,'Last payment'),h('strong',null,accountRows[0]?.date??'No payments recorded')),box('',h('small',null,'Pending collection'),h('strong',{className:pending?'pending-value':undefined},money(pending)))),
+   metrics([[loan?'Loan amount':'Chit amount',money(opened.target),'principal'],['Per day collection',money(installment),'rate']]),
+   box('metrics loan-dates-metrics',
+    box('',h('small',null,loan?'Loan start date':'Start date'),h('strong',null,fmtDate(startDate))),
+    box('',h('small',null,loan?'Loan end date':'End date'),h('strong',null,fmtDate(endDate))),
+    box('',h('small',null,'Last paid date'),h('strong',null,lastPaidDate))),
+   h('article',{className:'record collection-meta loan-balance-meta'},
+    box('',h('small',null,'Total paid'),h('strong',{className:'loan-settled'},money(paid))),
+    box('loan-received-col',h('small',null,'Balance'),h('strong',{className:balance?'loan-balance':'loan-settled'},money(balance))),
+    box('',h('small',null,'Pending'),h('strong',{className:pending?'pending-value':undefined},money(pending)))),
    balance>0&&h('form',{className:'record form collection-form',onSubmit:savePayment},h('h2',null,'Record collection'),h('label',null,'Collection amount (₹)',h('input',{name:'amount',type:'number',min:1,max:balance,required:true,inputMode:'numeric',value:paymentAmount,onChange:e=>setPaymentAmount(e.target.value),placeholder:'Enter amount'})),
     h('fieldset',null,h('legend',null,'Payment mode'),box('payment-options',...paymentModes.map((m,i)=>h('label',{key:m},h('input',{type:'radio',name:'mode',value:m,defaultChecked:i===0}),m)))),
     h('details',{className:'collection-remarks'},h('summary',null,'Add remarks (optional)'),h('input',{name:'remarks','aria-label':'Remarks',placeholder:'Add a note'})),h('button',{className:'primary'},loan?'Submit collection':'Register collection'))];

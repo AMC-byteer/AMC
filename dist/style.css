@@ -168,6 +168,17 @@ button:active{transform:scale(.97)}
 .loan-id-card small{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a4e5d}
 .loan-id-value{display:block;font-size:22px;font-weight:800;color:#9e1033;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .loan-id-pill{font-size:12px;font-weight:700;padding:5px 12px;background:#ffe7ed;color:#9e1033}
+.customer-loan-day{text-align:left;width:100%}
+.customer-loan-day small{font-size:11.5px;color:#5a3d49;font-weight:600}
+.metric-rate strong{color:#9e1033}
+.loan-dates-metrics{padding:11px 6px}
+.loan-dates-metrics small{font-size:11px;line-height:1.2}
+.loan-dates-metrics strong{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.loan-balance-meta{grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.loan-balance-meta>div:last-child{text-align:right}
+.loan-balance-meta .loan-settled{color:#087149}
+.loan-balance-meta .loan-balance{color:#87520e}
+@media(max-width:380px){.loan-dates-metrics strong{font-size:11.5px}.loan-dates-metrics small{font-size:10px}}
 .daily-history .segments{background:none;border:0;box-shadow:none;padding:0;gap:8px;border-radius:0;justify-content:flex-start}
 .history-date-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px}
 .history-staff{font-size:12px;font-weight:600;color:#5a3d49;white-space:nowrap}
