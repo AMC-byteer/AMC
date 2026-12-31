@@ -207,7 +207,7 @@ function App({onSignOut,setupPasskey,authMessage}){
   const heading=box('detailhead account-toolbar',backButton(historyView?'Back to account details':customer?'Back to customer':'Back to workspace',detailBack),box('toolbar-heading',h('h1',null,historyView?'Day-wise Collections':loan?'Loan Details':'Chit Details'),!historyView&&netBadge),!historyView&&button('History',()=>{setScheduleOffset(0);setHistoryView(true);window.scrollTo(0,0)},'account-history'));
   if(historyView){
    return [heading,box('schedule-summary',
-    box('schedule-customer',h('strong',null,opened.name),h('small',null,opened.id)),
+    box('schedule-customer',box('loan-profile-top',h('strong',{className:'profile-customer-id'},opened.customer),h('strong',null,opened.name)),h('strong',{className:'schedule-loan-id'},opened.id)),
     box(loan?'schedule-metrics':'schedule-metrics chit-schedule-metrics',
      metrics([['Total paid',money(paid),'paid'],['Balance',money(balance),balance?'balance':'paid'],['Pending due',money(pending),pending?'overdue':'paid'],['Covered days',covered+' / '+duration],
       ...(loan?[]:[['Dividend amount',money(demoDividends[opened.id]?.amount??0),'dividend'],['Dividend days',demoDividends[opened.id]?.days??0,'dividend']])]))),
