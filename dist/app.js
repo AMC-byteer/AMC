@@ -231,7 +231,6 @@ function App({onSignOut,setupPasskey,authMessage}){
    box('record loan-id-card',
     box('',h('small',null,loan?'Loan ID':'Chit ID'),h('strong',{className:'loan-id-value'},[opened.group,opened.id].filter(Boolean).join(' · '))),
     h('span',{className:'pill loan-id-pill'},opened.period)),
-   overdue>0&&balance>0&&box('warning',h('strong',null,overdue+' days overdue'),h('span',null,'Pending collection '+money(pending))),
    h('h2',null,'Summary'),
    metrics([[loan?'Loan amount':'Chit amount',money(opened.target),'principal'],['Total days',duration],['Per day',money(installment),'rate']]),
    box('metrics loan-dates-metrics',
@@ -242,6 +241,9 @@ function App({onSignOut,setupPasskey,authMessage}){
     box('',h('small',null,'Total amount'),h('strong',{className:'loan-principal-val'},money(opened.target)),h('small',{className:'meta-days'},dayCount(duration))),
     box('loan-received-col',h('small',null,'Paid'),h('strong',{className:'loan-settled'},money(paid)),h('small',{className:'meta-days'},dayCount(covered))),
     box('',h('small',null,'Balance'),h('strong',{className:balance?'loan-balance':'loan-settled'},money(balance)),h('small',{className:'meta-days'},dayCount(remainingDays)))),
+   box('overdue-bar '+(overdue>0&&balance>0?'is-overdue':'is-clear'),
+    h('span',{className:'overdue-bar-left'},h('strong',null,'Overdue : '),overdue>0&&balance>0?dayCount(overdue):'0 days'),
+    h('strong',{className:'overdue-bar-amount'},overdue>0&&balance>0?money(pending):money(0))),
    balance>0&&h('form',{className:'record form collection-form',onSubmit:savePayment},h('h2',null,'Record collection'),h('label',null,'Collection amount (₹)',h('input',{name:'amount',type:'number',min:1,max:balance,required:true,inputMode:'numeric',value:paymentAmount,onChange:e=>setPaymentAmount(e.target.value),placeholder:'Enter amount'})),
     h('fieldset',null,h('legend',null,'Payment mode'),box('payment-options',...paymentModes.map((m,i)=>h('label',{key:m},h('input',{type:'radio',name:'mode',value:m,defaultChecked:i===0}),m)))),
     h('details',{className:'collection-remarks'},h('summary',null,'Add remarks (optional)'),h('input',{name:'remarks','aria-label':'Remarks',placeholder:'Add a note'})),h('button',{className:'primary'},loan?'Submit collection':'Register collection'))];
