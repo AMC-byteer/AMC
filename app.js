@@ -209,7 +209,7 @@ function App({onSignOut,setupPasskey,authMessage}){
   const remainingDays=Math.max(0,duration-covered);
   const pendingDays=pending>0?Math.ceil(pending/installment):0;
   if(historyView){
-   const metricCell=(label,val,days,cls='')=>box(cls,h('small',null,label),h('strong',null,val),days!=null&&h('small',{className:'meta-days'+(cls==='metric-overdue'?' pending-value':'')},dayCount(days)));
+   const metricCell=(label,val,days,cls='')=>box(cls,h('small',null,label),days!=null&&h('small',{className:'meta-days'+(cls==='metric-overdue'?' pending-value':'')},dayCount(days)),h('strong',null,val));
    return [heading,box('schedule-summary',
     box('schedule-customer',box('loan-profile-top',h('strong',{className:'profile-customer-id'},opened.customer),h('strong',null,opened.name)),h('strong',{className:'schedule-loan-id'},opened.id)),
     box(loan?'schedule-metrics':'schedule-metrics chit-schedule-metrics',
