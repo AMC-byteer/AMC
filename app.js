@@ -83,7 +83,7 @@ async function customerPhoto(file){
  }finally{image.close()}
 }
 function App({onSignOut,setupPasskey,authMessage}){
- const [opened,openAccount]=S(null),[customer,openCustomer]=S(null),[historyView,setHistoryView]=S(false),[scheduleOffset,setScheduleOffset]=S(0),[paymentAmount,setPaymentAmount]=S(''),[reportOrigin,setReportOrigin]=S(false);
+ const [opened,openAccount]=S(null),[customer,openCustomer]=S(null),[historyView,setHistoryView]=S(false),[scheduleOffset,setScheduleOffset]=S(0),[scheduleMode,setScheduleMode]=S('All'),[paymentAmount,setPaymentAmount]=S(''),[reportOrigin,setReportOrigin]=S(false);
  const [tab,T]=S('Loan'),[view,V]=S(''),[query,Q]=S(''),[term,U]=S(''),[stamp,D]=S(today),[mode,M]=S('All'),[type,Y]=S('Chit Fund'),[period,P]=S('Weekly'),[day,J]=S(date.getDay()),[status,F]=S('Pending'),[rows,R]=S(readRows),[added,A]=S(()=>load('amc-v2-customers',[])),[notice,N]=S(''),[step,B]=S(0),[draft,G]=S({}),[photoBusy,setPhotoBusy]=S(false),[geo,H]=S(''),[agentPhoto,setAgentPhoto]=S(()=>load('amc-agent-photo',null)),[online,setOnline]=S(()=>navigator.onLine),[syncing,setSyncing]=S(false);
  React.useEffect(()=>{const sync=()=>setOnline(navigator.onLine);window.addEventListener('online',sync);window.addEventListener('offline',sync);return ()=>{window.removeEventListener('online',sync);window.removeEventListener('offline',sync)}},[]);
  const total=list=>list.reduce((sum,r)=>sum+r.amount,0);
@@ -206,7 +206,7 @@ function App({onSignOut,setupPasskey,authMessage}){
   const duration=Math.ceil(opened.target/installment);
   const covered=Math.min(duration,Math.floor(paid/installment));
   const [schedulePage,setSchedulePage]=[Math.floor(scheduleOffset/12),n=>setScheduleOffset(n*12)];
-  const heading=box('detailhead account-toolbar',backButton(historyView?'Back to account details':customer?'Back to customer':'Back to workspace',detailBack),box('toolbar-heading',h('h1',null,historyView?'Day-wise Collections':loan?'Loan Details':'Chit Details'),!historyView&&netBadge),!historyView&&button('History',()=>{setScheduleOffset(0);setHistoryView(true);window.scrollTo(0,0)},'account-history'));
+  const heading=box('detailhead account-toolbar',backButton(historyView?'Back to account details':customer?'Back to customer':'Back to workspace',detailBack),box('toolbar-heading',h('h1',null,historyView?'Day-wise Collections':loan?'Loan Details':'Chit Details'),!historyView&&netBadge),!historyView&&button('History',()=>{setScheduleOffset(0);setScheduleMode('All');setHistoryView(true);window.scrollTo(0,0)},'account-history'));
   const dayCount=n=>n+' '+(n===1?'day':'days');
   const remainingDays=Math.max(0,duration-covered);
   const pendingDays=pending>0?Math.ceil(pending/installment):0;
@@ -223,6 +223,21 @@ function App({onSignOut,setupPasskey,authMessage}){
    const scheduleStart=new Date(ey,em-1,ed);
    const elapsedToToday=Math.max(0,Math.round((new Date(date.getFullYear(),date.getMonth(),date.getDate())-scheduleStart)/86400000));
    const totalRows=Math.max(duration,elapsedToToday+1+remainingDays);
+   const scheduleRows=Array.from({length:totalRows},(_,i)=>{
+    const d=new Date(scheduleStart.getFullYear(),scheduleStart.getMonth(),scheduleStart.getDate()+i);
+    const dk=dayKey(d);
+    const dayPaid=paidByDate[dk]??0;
+    const modes=modesByDate[dk]??[];
+    const cls=dayPaid>0?'schedule-paid':dk<=today?'schedule-missed':'schedule-upcoming';
+    return {day:i+1,date:dk,installment:Math.min(installment,opened.target),paid:dayPaid,modes,cls};
+   });
+   const matchesSchedule=(row,key)=>key==='All'?true:key==='Missed'?row.cls==='schedule-missed':row.modes.includes(key);
+   const filterKeys=['All','Cash','GPay','PhonePe','UPI','Bank','Missed'];
+   const filteredRows=scheduleRows.filter(row=>matchesSchedule(row,scheduleMode));
+   const filterBar=box('schedule-filters',...filterKeys.map(key=>{
+    const count=scheduleRows.filter(row=>matchesSchedule(row,key)).length;
+    return h('button',{type:'button',key,className:'schedule-filter-pill'+(scheduleMode===key?' chosen':'')+(key==='Missed'?' is-missed':''),'aria-pressed':scheduleMode===key,onClick:()=>setScheduleMode(key)},key+' ('+count+')');
+   }));
    return [heading,box('schedule-summary',
     box('schedule-customer',box('loan-profile-top',h('strong',{className:'profile-customer-id'},opened.customer),h('strong',null,opened.name)),box('schedule-customer-right',h('strong',{className:'schedule-loan-id'},opened.id),h('span',{className:'schedule-per-day'},money(installment)+'/day'))),
     box(loan?'schedule-metrics':'schedule-metrics chit-schedule-metrics',
@@ -232,7 +247,8 @@ function App({onSignOut,setupPasskey,authMessage}){
       metricCell('Balance',money(balance),remainingDays,balance?'metric-balance':'metric-paid'),
       metricCell('Pending due',money(pending),pendingDays,pending?'metric-overdue':'metric-paid'),
       ...(loan?[]:[metricCell('Dividend',money(demoDividends[opened.id]?.amount??0),demoDividends[opened.id]?.days??0,'metric-dividend')])))),
-    box('schedule',h('table',null,h('thead',null,h('tr',null,...['Day','Scheduled date','Installment','Paid'].map(x=>h('th',{scope:'col'},x)))),h('tbody',null,...Array.from({length:totalRows},(_,i)=>{const d=new Date(scheduleStart.getFullYear(),scheduleStart.getMonth(),scheduleStart.getDate()+i);const dk=dayKey(d);const dayPaid=paidByDate[dk]??0;const dayModes=(modesByDate[dk]??[]).join(', ');const cls=dayPaid>0?'schedule-paid':dk<=today?'schedule-missed':'schedule-upcoming';return h('tr',{key:i},h('td',null,i+1),h('td',null,dk),h('td',null,money(Math.min(installment,opened.target))),h('td',{className:cls},h('span',{className:'schedule-paid-amt'},money(dayPaid)),dayPaid>0&&dayModes&&h('small',{className:'schedule-paid-mode'},dayModes)))}))))];
+    filterBar,
+    box('schedule',h('table',null,h('thead',null,h('tr',null,...['Day','Date','Inst.','Paid','Mode'].map(x=>h('th',{scope:'col'},x)))),h('tbody',null,...(filteredRows.length?filteredRows.map(row=>h('tr',{key:row.day},h('td',null,row.day),h('td',null,row.date),h('td',null,money(row.installment)),h('td',{className:row.cls},money(row.paid)),h('td',{className:'schedule-mode-cell'},row.paid>0&&row.modes.length?h('span',{className:'schedule-mode-pill'},row.modes.join(', ')):'—'))):[h('tr',{key:'empty'},h('td',{colSpan:5,className:'schedule-empty'},'No matching entries'))]))))];
   }
   const fmtDate=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   const startDate=new Date(date.getFullYear(),date.getMonth(),date.getDate()-covered);
