@@ -1,4 +1,4 @@
-const CACHE_NAME = 'amc-chits-v46';
+const CACHE_NAME = 'amc-chits-v47';
 const APP_SHELL = [
   './',
   './index.html',
