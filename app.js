@@ -156,11 +156,11 @@ function App({onSignOut,setupPasskey,authMessage}){
    N(pendingSync.length?'Local data refreshed. Server sync requires a connected AMC backend ('+pendingSync.length+' saved locally).':'All caught up — no pending offline collections.');
   },500);
  }
- const syncBtn=h('button',{type:'button',className:'hero-sync'+(syncing?' is-syncing':''),disabled:syncing,onClick:runSync,'aria-label':'Sync offline collections'},
+ const syncBtn=h('button',{type:'button',className:'nav-sync'+(syncing?' is-syncing':''),disabled:syncing,onClick:runSync,'aria-label':'Sync offline collections'},
   h('span',{className:'hero-sync-icon','aria-hidden':true},'↻'),
-  h('span',null,syncing?'Syncing…':pendingSync.length?'Sync ('+pendingSync.length+')':'Sync'));
+  h('span',{className:'nav-sync-label'},syncing?'Syncing':pendingSync.length?'Sync ('+pendingSync.length+')':'Sync'));
  const netBadge=h('span',{className:'net-status '+(online?'is-online':'is-offline'),role:'status'},online?'Online':'Offline');
- const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',box('hero-heading-line',h('h1',null,title),(title==='Loan Collection'||title==='Chit Fund')&&netBadge),rightMeta),sub&&h('p',null,sub)),(title==='Loan Collection'||title==='Chit Fund')?box('hero-side',syncBtn):null);
+ const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',box('hero-heading-line',h('h1',null,title),(title==='Loan Collection'||title==='Chit Fund')&&netBadge),rightMeta),sub&&h('p',null,sub)));
  const customers=[...new Map(accounts.map(a=>[a.customer,{id:a.customer,name:a.name,mobile:a.mobile}])).values(),...added];
  const reportDate=period==='Weekly'?new Date(date.getFullYear(),date.getMonth(),date.getDate()-date.getDay()+day):period==='Monthly'?new Date(date.getFullYear(),date.getMonth(),day):date;
  const reportDateKey=dayKey(reportDate);
@@ -441,7 +441,7 @@ function App({onSignOut,setupPasskey,authMessage}){
   ];
 
  }
- return h(React.Fragment,null,h('header',null,box('header-brand',h('img',{src:'amc.jpg',alt:'AMC'}),box('',h('strong',null,'AMC Chits'),h('span',{className:'brand-tagline header-tagline'},'Growth is life')))),h('main',{className:opened&&historyView?'daywise-history':view==='History'?'daily-history':tab==='Reports'&&!opened?'reports-view':tab==='Customer'&&!customer&&!opened&&view!=='New'?'customer-directory':tab==='Profile'?'agent-profile':undefined},notice&&h('p',{role:'status',className:'notice'},notice),...content.flat(Infinity)),h('nav',{'aria-label':'Main navigation'},...tabs.map((t,i)=>h('button',{key:t,disabled:photoBusy,onClick:()=>switchTab(t),'aria-current':tab===t?'page':undefined},h('span',{'aria-hidden':true},navIcon(i)),t))));
+ return h(React.Fragment,null,h('header',null,box('header-brand',h('img',{src:'amc.jpg',alt:'AMC'}),box('',h('strong',null,'AMC Chits'),h('span',{className:'brand-tagline header-tagline'},'Growth is life'))),syncBtn),h('main',{className:opened&&historyView?'daywise-history':view==='History'?'daily-history':tab==='Reports'&&!opened?'reports-view':tab==='Customer'&&!customer&&!opened&&view!=='New'?'customer-directory':tab==='Profile'?'agent-profile':undefined},notice&&h('p',{role:'status',className:'notice'},notice),...content.flat(Infinity)),h('nav',{'aria-label':'Main navigation'},...tabs.map((t,i)=>h('button',{key:t,disabled:photoBusy,onClick:()=>switchTab(t),'aria-current':tab===t?'page':undefined},h('span',{'aria-hidden':true},navIcon(i)),t))));
 }
 
 function QrScanner({onMatch}){
