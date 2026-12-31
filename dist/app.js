@@ -160,7 +160,7 @@ function App({onSignOut,setupPasskey,authMessage}){
   h('span',{className:'hero-sync-icon','aria-hidden':true},'↻'),
   h('span',{className:'nav-sync-label'},syncing?'Syncing':pendingSync.length?'Sync ('+pendingSync.length+')':'Sync'));
  const netBadge=h('span',{className:'net-status '+(online?'is-online':'is-offline'),role:'status'},online?'Online':'Offline');
- const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',box('hero-heading-line',h('h1',null,title),(title==='Loan Collection'||title==='Chit Fund')&&netBadge),rightMeta),sub&&h('p',null,sub)));
+ const hero=(title,sub,rightMeta)=>box('hero',view&&backButton('Back to workspace',()=>{V('');N('')}),box('grow',box('hero-title-row',box('hero-heading-line',h('h1',null,title),(title==='Loan Collection'||title==='Chit Fund'||title==='Loan History'||title==='Chit History')&&netBadge),rightMeta),sub&&h('p',null,sub)));
  const customers=[...new Map(accounts.map(a=>[a.customer,{id:a.customer,name:a.name,mobile:a.mobile}])).values(),...added];
  const reportDate=period==='Weekly'?new Date(date.getFullYear(),date.getMonth(),date.getDate()-date.getDay()+day):period==='Monthly'?new Date(date.getFullYear(),date.getMonth(),day):date;
  const reportDateKey=dayKey(reportDate);
@@ -289,7 +289,7 @@ function App({onSignOut,setupPasskey,authMessage}){
    ].map(([key,label,list])=>h('button',{type:'button',key,className:'mode-filter-card'+(mode===key?' chosen':''),'aria-pressed':mode===key,onClick:()=>M(key)},
     h('span',{className:'mode-filter-label'},label+' ('+list.length+')'),
     h('strong',{className:'mode-filter-amount'},money(total(list))))));
-   content=[hero(title,null),box('history-date-row',toggle([[yesterday,'Yesterday'],[today,'Today']],stamp,D),h('span',{className:'history-staff'},h('b',null,'Staff : '),'Harish · Arjun')),modeFilterCards,visible.length?transactions(visible):empty('No collections','No records match this selection.')];
+   content=[hero(tab==='Loan'?'Loan History':'Chit History',null),box('history-date-row',toggle([[yesterday,'Yesterday'],[today,'Today']],stamp,D),h('span',{className:'history-staff'},h('b',null,'Staff : '),'Harish · Arjun')),modeFilterCards,visible.length?transactions(visible):empty('No collections','No records match this selection.')];
   }else if(view==='QR'){
    content=[hero(title,'QR lookup'),h(QrScanner,{onMatch:value=>{Q(value);U(value);V('');N('')}})];
   }else{
