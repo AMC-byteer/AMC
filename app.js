@@ -238,7 +238,7 @@ function App({onSignOut,setupPasskey,authMessage}){
     box('',h('small',null,loan?'Loan end date':'End date'),h('strong',null,fmtDate(endDate))),
     box('',h('small',null,'Last paid date'),h('strong',null,lastPaidDate))),
    h('article',{className:'record collection-meta loan-balance-meta'},
-    box('',h('small',null,'Total amount'),h('strong',{className:'loan-principal-val'},money(opened.target)),h('small',{className:'meta-days'},dayCount(duration))),
+    box('',h('small',null,loan?'Loan':'Chit'),h('strong',{className:'loan-principal-val'},money(opened.target)),h('small',{className:'meta-days'},dayCount(duration))),
     box('loan-received-col',h('small',null,'Paid'),h('strong',{className:'loan-settled'},money(paid)),h('small',{className:'meta-days'},dayCount(covered))),
     box('',h('small',null,'Balance'),h('strong',{className:balance?'loan-balance':'loan-settled'},money(balance)),h('small',{className:'meta-days'},dayCount(remainingDays)))),
    h('h2',null,'Overdue'),
