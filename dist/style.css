@@ -198,6 +198,8 @@ button:active{transform:scale(.97)}
 .collection-form>input[name=amount]:focus-visible{outline:2px solid #d94c70;outline-offset:2px}
 .collection-form .collection-remarks-field{display:grid;gap:4px;font-size:12px;font-weight:700;color:#251b22}
 .collection-form .collection-submit{justify-self:center;width:auto;min-height:38px;padding:7px 22px;font-size:13px;border-radius:10px}
+.collection-form .payment-options label{flex-direction:column;gap:2px;min-height:50px;padding:6px 2px}
+.mode-emoji{font-size:16px;line-height:1}
 .detailhead.account-toolbar{grid-template-columns:30px minmax(0,1fr) auto;gap:4px;min-height:28px;margin-top:-6px;margin-bottom:-4px;padding-block:0 2px}
 .detailhead.account-toolbar .app-back{width:30px;min-width:30px;height:28px;min-height:28px;font-size:18px}
 .detailhead.account-toolbar h1{font-size:15px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}

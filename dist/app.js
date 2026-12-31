@@ -250,8 +250,8 @@ function App({onSignOut,setupPasskey,authMessage}){
    box('overdue-bar '+(overdue>0&&balance>0?'is-overdue':'is-clear'),
     h('strong',{className:'overdue-bar-days'},overdue>0&&balance>0?dayCount(overdue):'0 days'),
     h('strong',{className:'overdue-bar-amount'},overdue>0&&balance>0?money(pending):money(0))),
-   balance>0&&h('form',{className:'record form collection-form',onSubmit:savePayment},h('h2',{className:'collection-heading'},'COLLECTION'),h('input',{name:'amount',type:'number',min:1,max:balance,required:true,inputMode:'numeric','aria-label':'Collection amount',value:paymentAmount,onChange:e=>setPaymentAmount(e.target.value),placeholder:'Enter amount (₹)'}),
-    h('fieldset',null,h('legend',null,'Payment mode'),box('payment-options',...paymentModes.map((m,i)=>h('label',{key:m},h('input',{type:'radio',name:'mode',value:m,defaultChecked:i===0}),m)))),
+   balance>0&&h('form',{className:'record form collection-form',onSubmit:savePayment},h('input',{name:'amount',type:'number',min:1,max:balance,required:true,inputMode:'numeric','aria-label':'Collection amount',value:paymentAmount,onChange:e=>setPaymentAmount(e.target.value),placeholder:'Enter amount (₹)'}),
+    h('fieldset',null,h('legend',null,'Payment mode'),box('payment-options',...paymentModes.map((m,i)=>h('label',{key:m},h('input',{type:'radio',name:'mode',value:m,defaultChecked:i===0}),h('span',{className:'mode-emoji','aria-hidden':true},({Cash:'💵',GPay:'📱',PhonePe:'📲',UPI:'⚡',Bank:'🏦'})[m]??''),h('span',null,m))))),
     h('input',{name:'remarks',className:'collection-remarks-input','aria-label':'Add remarks',placeholder:'Add remarks'}),h('button',{className:'primary collection-submit'},'Submit'))];
  }
  const inReportStatus=(entry,filter)=>filter==='All'||(filter==='Pending'?entry.due>0:entry.due===0);
