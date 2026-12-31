@@ -205,18 +205,23 @@ function App({onSignOut,setupPasskey,authMessage}){
   const covered=Math.min(duration,Math.floor(paid/installment));
   const [schedulePage,setSchedulePage]=[Math.floor(scheduleOffset/12),n=>setScheduleOffset(n*12)];
   const heading=box('detailhead account-toolbar',backButton(historyView?'Back to account details':customer?'Back to customer':'Back to workspace',detailBack),box('toolbar-heading',h('h1',null,historyView?'Day-wise Collections':loan?'Loan Details':'Chit Details'),!historyView&&netBadge),!historyView&&button('History',()=>{setScheduleOffset(0);setHistoryView(true);window.scrollTo(0,0)},'account-history'));
-  if(historyView){
-   return [heading,box('schedule-summary',
-    box('schedule-customer',box('loan-profile-top',h('strong',{className:'profile-customer-id'},opened.customer),h('strong',null,opened.name)),h('strong',{className:'schedule-loan-id'},opened.id)),
-    box(loan?'schedule-metrics':'schedule-metrics chit-schedule-metrics',
-     metrics([['Total paid',money(paid),'paid'],['Balance',money(balance),balance?'balance':'paid'],['Pending due',money(pending),pending?'overdue':'paid'],['Covered days',covered+' / '+duration],
-      ...(loan?[]:[['Dividend amount',money(demoDividends[opened.id]?.amount??0),'dividend'],['Dividend days',demoDividends[opened.id]?.days??0,'dividend']])]))),
-    box('schedule',h('table',null,h('caption',null,'Installment schedule'),h('thead',null,h('tr',null,...['Day','Scheduled date','Installment','Paid'].map(x=>h('th',{scope:'col'},x)))),h('tbody',null,...Array.from({length:Math.min(12,duration-scheduleOffset)},(_,index)=>{const i=index+scheduleOffset;const d=new Date(date.getFullYear(),date.getMonth(),date.getDate()+i-6);return h('tr',{key:i},h('td',null,i+1),h('td',null,dayKey(d)),h('td',null,money(Math.min(installment,opened.target-i*installment))),h('td',null,money(Math.max(0,Math.min(installment,paid-i*installment)))))}))),box('schedule-controls',scheduleOffset>0&&button('Previous',()=>setSchedulePage(schedulePage-1),'accent'),h('small',null,(scheduleOffset+1)+'–'+Math.min(scheduleOffset+12,duration)+' of '+duration),scheduleOffset+12<duration&&button('Next',()=>setSchedulePage(schedulePage+1),'accent')))];
-  }
-  const fmtDate=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   const dayCount=n=>n+' '+(n===1?'day':'days');
   const remainingDays=Math.max(0,duration-covered);
   const pendingDays=pending>0?Math.ceil(pending/installment):0;
+  if(historyView){
+   const metricCell=(label,val,days,cls='')=>box(cls,h('small',null,label),h('strong',null,val),days!=null&&h('small',{className:'meta-days'+(cls==='metric-overdue'?' pending-value':'')},dayCount(days)));
+   return [heading,box('schedule-summary',
+    box('schedule-customer',box('loan-profile-top',h('strong',{className:'profile-customer-id'},opened.customer),h('strong',null,opened.name)),h('strong',{className:'schedule-loan-id'},opened.id)),
+    box(loan?'schedule-metrics':'schedule-metrics chit-schedule-metrics',
+     box('metrics schedule-amount-days',
+      metricCell('Total amount',money(opened.target),duration,'metric-principal'),
+      metricCell('Total paid',money(paid),covered,'metric-paid'),
+      metricCell('Balance',money(balance),remainingDays,balance?'metric-balance':'metric-paid'),
+      metricCell('Pending due',money(pending),pendingDays,pending?'metric-overdue':'metric-paid'),
+      ...(loan?[]:[metricCell('Dividend',money(demoDividends[opened.id]?.amount??0),demoDividends[opened.id]?.days??0,'metric-dividend')])))),
+    box('schedule',h('table',null,h('caption',null,'Installment schedule'),h('thead',null,h('tr',null,...['Day','Scheduled date','Installment','Paid'].map(x=>h('th',{scope:'col'},x)))),h('tbody',null,...Array.from({length:Math.min(12,duration-scheduleOffset)},(_,index)=>{const i=index+scheduleOffset;const d=new Date(date.getFullYear(),date.getMonth(),date.getDate()+i-6);return h('tr',{key:i},h('td',null,i+1),h('td',null,dayKey(d)),h('td',null,money(Math.min(installment,opened.target-i*installment))),h('td',null,money(Math.max(0,Math.min(installment,paid-i*installment)))))}))),box('schedule-controls',scheduleOffset>0&&button('Previous',()=>setSchedulePage(schedulePage-1),'accent'),h('small',null,(scheduleOffset+1)+'–'+Math.min(scheduleOffset+12,duration)+' of '+duration),scheduleOffset+12<duration&&button('Next',()=>setSchedulePage(schedulePage+1),'accent')))];
+  }
+  const fmtDate=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   const startDate=new Date(date.getFullYear(),date.getMonth(),date.getDate()-covered);
   const endDate=new Date(date.getFullYear(),date.getMonth(),date.getDate()+(duration-covered));
   const lastPaidDate=accountRows[0]?.date?fmtDate(new Date(accountRows[0].date+'T12:00:00')):'No payments';
