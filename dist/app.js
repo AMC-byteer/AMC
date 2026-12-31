@@ -124,7 +124,7 @@ function App({onSignOut,setupPasskey,authMessage}){
  };
  const activeAccountCount=a=>accounts.filter(item=>item.customer===a.customer&&item.type===a.type&&remaining(item)>0).length;
  const demoCustomerCard=a=>h('button',{type:'button',className:'record loan-profile demo-profile-card',key:a.id,onClick:()=>{openCustomer({id:a.customer,name:a.name,mobile:a.mobile});N('');window.scrollTo(0,0)}},
-  avatar(a),h('strong',null,a.name),h('strong',{className:'profile-customer-id'},a.customer),renderLocation(a),h('small',{className:'location-line'},h('b',{className:'location-label'},'Mob : '),a.mobile),box('profile-ids',h('span',{className:'pill'},(a.type==='Loan'?'LOAN : ':'CHIT : ')+activeAccountCount(a))));
+  avatar(a),h('strong',{className:'profile-customer-id'},a.customer),h('strong',null,a.name),renderLocation(a),h('small',{className:'location-line'},h('b',{className:'location-label'},'Mob : '),a.mobile),box('profile-ids',h('span',{className:'pill'},(a.type==='Loan'?'LOAN : ':'CHIT : ')+activeAccountCount(a))));
  const eyeIcon=()=>h('svg',{width:13,height:13,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z'}),h('circle',{cx:12,cy:12,r:3}));
  const customerAccountList=list=>box('customer-loans',...list.map(a=>{
   const balance=remaining(a), paid=a.target-balance;
@@ -224,7 +224,7 @@ function App({onSignOut,setupPasskey,authMessage}){
    h('article',{className:'record loan-profile loan-profile-compact'},
     avatar(opened),
     box('loan-profile-body',
-     box('loan-profile-top',h('strong',null,opened.name),h('strong',{className:'profile-customer-id'},opened.customer)),
+     box('loan-profile-top',h('strong',{className:'profile-customer-id'},opened.customer),h('strong',null,opened.name)),
      renderLocation(opened),
      h('small',{className:'location-line'},h('b',{className:'location-label'},'Mob : '),opened.mobile))),
    box('record loan-id-card',
