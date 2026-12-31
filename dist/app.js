@@ -55,9 +55,9 @@ const demoPayments=[
  ['PH6',12000,'Bank',14],['PH7',18000,'Bank',1],['PH8',300,'UPI',1],['PH9',450,'Cash',1],
  ['CF-204',300,'Cash',0],['CF-205',400,'GPay',0],['CF-206',600,'Cash',0],
  ['CF-207',500,'UPI',1],['CF-204',200,'Cash',1],
- ['PH4',38000,'Cash',5],['PH9',3000,'Cash',7],['PH10',10400,'Cash',8],
+ ['PH4',2500,'Cash',5],['PH9',3000,'Cash',7],['PH10',10400,'Cash',8],
  ['PH8',13200,'Bank',9],['CF-204',15100,'Cash',6],['CF-205',5600,'Cash',7],['CF-208',18000,'Bank',20],
- ['PH14',5000,'Cash',6],['PH15',8000,'UPI',10]
+ ['PH14',5000,'Cash',6],['PH15',8000,'UPI',10],['PH4',35500,'Cash',11]
 ].map(([account,amount,mode,ago],i)=>({id:(account.startsWith('CF')?'CHIT/DEMO/':'COL-DEMO-')+(i+1),account,amount,mode,date:daysAgo(ago)}));
 const demoDividends={'CF-204':{amount:600,days:6},'CF-205':{amount:400,days:2},'CF-206':{amount:900,days:3}};
 const demoPhotos={'CUS-106':'customer-nila.jpg'};
@@ -210,6 +210,10 @@ function App({onSignOut,setupPasskey,authMessage}){
   const pendingDays=pending>0?Math.ceil(pending/installment):0;
   if(historyView){
    const metricCell=(label,val,days,cls='')=>box(cls,h('small',null,label),days!=null&&h('small',{className:'meta-days'+(cls==='metric-overdue'?' pending-value':'')},dayCount(days)),h('strong',null,val));
+   const paidByDate=accountRows.reduce((map,row)=>{map[row.date]=(map[row.date]??0)+row.amount;return map},{});
+   const earliestPayment=accountRows.reduce((min,row)=>row.date<min?row.date:min,daysAgo(6));
+   const [ey,em,ed]=earliestPayment.split('-').map(Number);
+   const scheduleStart=new Date(ey,em-1,ed);
    return [heading,box('schedule-summary',
     box('schedule-customer',box('loan-profile-top',h('strong',{className:'profile-customer-id'},opened.customer),h('strong',null,opened.name)),box('schedule-customer-right',h('strong',{className:'schedule-loan-id'},opened.id),h('span',{className:'schedule-per-day'},money(installment)+'/day'))),
     box(loan?'schedule-metrics':'schedule-metrics chit-schedule-metrics',
@@ -219,7 +223,7 @@ function App({onSignOut,setupPasskey,authMessage}){
       metricCell('Balance',money(balance),remainingDays,balance?'metric-balance':'metric-paid'),
       metricCell('Pending due',money(pending),pendingDays,pending?'metric-overdue':'metric-paid'),
       ...(loan?[]:[metricCell('Dividend',money(demoDividends[opened.id]?.amount??0),demoDividends[opened.id]?.days??0,'metric-dividend')])))),
-    box('schedule',h('table',null,h('thead',null,h('tr',null,...['Day','Scheduled date','Installment','Paid'].map(x=>h('th',{scope:'col'},x)))),h('tbody',null,...Array.from({length:duration},(_,i)=>{const d=new Date(date.getFullYear(),date.getMonth(),date.getDate()+i-6);return h('tr',{key:i},h('td',null,i+1),h('td',null,dayKey(d)),h('td',null,money(Math.min(installment,opened.target-i*installment))),h('td',null,money(Math.max(0,Math.min(installment,paid-i*installment)))))}))))];
+    box('schedule',h('table',null,h('thead',null,h('tr',null,...['Day','Scheduled date','Installment','Paid'].map(x=>h('th',{scope:'col'},x)))),h('tbody',null,...Array.from({length:duration},(_,i)=>{const d=new Date(scheduleStart.getFullYear(),scheduleStart.getMonth(),scheduleStart.getDate()+i);const dk=dayKey(d);const dayPaid=paidByDate[dk]??0;const cls=dayPaid>0?'schedule-paid':dk<=today?'schedule-missed':'schedule-upcoming';return h('tr',{key:i},h('td',null,i+1),h('td',null,dk),h('td',null,money(Math.min(installment,opened.target-i*installment))),h('td',{className:cls},money(dayPaid)))}))))];
   }
   const fmtDate=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   const startDate=new Date(date.getFullYear(),date.getMonth(),date.getDate()-covered);
