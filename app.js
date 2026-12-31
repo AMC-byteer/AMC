@@ -204,7 +204,7 @@ function App({onSignOut,setupPasskey,authMessage}){
   const duration=Math.ceil(opened.target/installment);
   const covered=Math.min(duration,Math.floor(paid/installment));
   const [schedulePage,setSchedulePage]=[Math.floor(scheduleOffset/12),n=>setScheduleOffset(n*12)];
-  const heading=box('detailhead account-toolbar',backButton(historyView?'Back to account details':customer?'Back to customer':'Back to workspace',detailBack),h('h1',null,historyView?'Day-wise Collections':loan?'Loan Details':'Chit Details'),!historyView&&button('History',()=>{setScheduleOffset(0);setHistoryView(true);window.scrollTo(0,0)},'account-history'));
+  const heading=box('detailhead account-toolbar',backButton(historyView?'Back to account details':customer?'Back to customer':'Back to workspace',detailBack),box('toolbar-heading',h('h1',null,historyView?'Day-wise Collections':loan?'Loan Details':'Chit Details'),!historyView&&netBadge),!historyView&&button('History',()=>{setScheduleOffset(0);setHistoryView(true);window.scrollTo(0,0)},'account-history'));
   if(historyView){
    return [heading,box('schedule-summary',
     box('schedule-customer',h('strong',null,opened.name),h('small',null,opened.id)),
