@@ -168,6 +168,8 @@ button:active{transform:scale(.97)}
 .loan-profile-top>strong{font-size:15.5px;line-height:1.2}
 .loan-profile.loan-profile-compact .profile-customer-id,.customer-overview .profile-customer-id,.schedule-customer .profile-customer-id{font-size:13px;color:#9e1033;letter-spacing:.02em}
 .schedule-customer .schedule-loan-id{font-size:13px;font-weight:800;color:#9e1033;font-variant-numeric:tabular-nums;white-space:nowrap}
+.schedule-customer-right{display:flex;align-items:center;gap:6px;flex:none}
+.schedule-per-day{font-size:11px;font-weight:700;color:#087149;background:#e6f6ee;padding:2px 7px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .schedule-summary .schedule-amount-days{display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 2px;padding:8px 4px}
 .schedule-summary .chit-schedule-metrics .schedule-amount-days{grid-template-columns:repeat(3,minmax(0,1fr))}
 .schedule-amount-days .meta-days{font-size:11px;font-weight:800;color:#251b22;margin-top:2px;font-variant-numeric:tabular-nums}

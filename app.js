@@ -211,7 +211,7 @@ function App({onSignOut,setupPasskey,authMessage}){
   if(historyView){
    const metricCell=(label,val,days,cls='')=>box(cls,h('small',null,label),days!=null&&h('small',{className:'meta-days'+(cls==='metric-overdue'?' pending-value':'')},dayCount(days)),h('strong',null,val));
    return [heading,box('schedule-summary',
-    box('schedule-customer',box('loan-profile-top',h('strong',{className:'profile-customer-id'},opened.customer),h('strong',null,opened.name)),h('strong',{className:'schedule-loan-id'},opened.id)),
+    box('schedule-customer',box('loan-profile-top',h('strong',{className:'profile-customer-id'},opened.customer),h('strong',null,opened.name)),box('schedule-customer-right',h('strong',{className:'schedule-loan-id'},opened.id),h('span',{className:'schedule-per-day'},money(installment)+'/day'))),
     box(loan?'schedule-metrics':'schedule-metrics chit-schedule-metrics',
      box('metrics schedule-amount-days',
       metricCell('Total amount',money(opened.target),duration,'metric-principal'),
