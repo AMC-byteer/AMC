@@ -124,7 +124,7 @@ function App({onSignOut,setupPasskey,authMessage}){
  };
  const activeAccountCount=a=>accounts.filter(item=>item.customer===a.customer&&item.type===a.type&&remaining(item)>0).length;
  const demoCustomerCard=a=>h('button',{type:'button',className:'record loan-profile demo-profile-card',key:a.id,onClick:()=>{openCustomer({id:a.customer,name:a.name,mobile:a.mobile});N('');window.scrollTo(0,0)}},
-  avatar(a),h('strong',null,a.name),h('strong',{className:'profile-customer-id'},a.customer),renderLocation(a),h('small',null,a.mobile),box('profile-ids',h('span',{className:'pill'},(a.type==='Loan'?'LOAN : ':'CHIT : ')+activeAccountCount(a))));
+  avatar(a),h('strong',null,a.name),h('strong',{className:'profile-customer-id'},a.customer),renderLocation(a),h('small',{className:'location-line'},h('b',{className:'location-label'},'Mob : '),a.mobile),box('profile-ids',h('span',{className:'pill'},(a.type==='Loan'?'LOAN : ':'CHIT : ')+activeAccountCount(a))));
  const eyeIcon=()=>h('svg',{width:13,height:13,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z'}),h('circle',{cx:12,cy:12,r:3}));
  const customerAccountList=list=>box('customer-loans',...list.map(a=>{
   const balance=remaining(a), paid=a.target-balance;
@@ -226,14 +226,14 @@ function App({onSignOut,setupPasskey,authMessage}){
     box('loan-profile-body',
      box('loan-profile-top',h('strong',null,opened.name),h('strong',{className:'profile-customer-id'},opened.customer)),
      renderLocation(opened),
-     h('small',null,opened.mobile))),
+     h('small',{className:'location-line'},h('b',{className:'location-label'},'Mob : '),opened.mobile))),
    box('record loan-id-card',
     box('loan-id-left',h('small',null,loan?'Loan ID':'Chit ID'),h('strong',{className:'loan-id-value'},[opened.group,opened.id].filter(Boolean).join(' · '))),
     h('span',{className:'pill loan-id-pill'},opened.period),
     box('loan-id-right',
      opened.period==='Weekly'&&weeklyDays[opened.id]!=null&&h('strong',{className:'loan-id-day'},weekDayNames[weeklyDays[opened.id]]),
      opened.period==='Monthly'&&monthlyDays[opened.id]!=null&&h('strong',{className:'loan-id-day'},'Day '+monthlyDays[opened.id]))),
-   h('h2',null,'Summary'),
+   h('h2',{className:'section-heading-sm'},'Summary'),
    metrics([[loan?'Loan amount':'Chit amount',money(opened.target),'principal'],['Total days',duration],['Per day',money(installment),'rate']]),
    box('metrics loan-dates-metrics',
     box('',h('small',null,loan?'Loan start date':'Start date'),h('strong',null,fmtDate(startDate))),
@@ -243,7 +243,7 @@ function App({onSignOut,setupPasskey,authMessage}){
     box('',h('small',null,loan?'Loan':'Chit'),h('strong',{className:'loan-principal-val'},money(opened.target)),h('small',{className:'meta-days'},dayCount(duration))),
     box('loan-received-col',h('small',null,'Paid'),h('strong',{className:'loan-settled'},money(paid)),h('small',{className:'meta-days'},dayCount(covered))),
     box('',h('small',null,'Balance'),h('strong',{className:balance?'loan-balance':'loan-settled'},money(balance)),h('small',{className:'meta-days'},dayCount(remainingDays)))),
-   h('h2',null,'Overdue'),
+   h('h2',{className:'section-heading-sm'},'Overdue'),
    box('overdue-bar '+(overdue>0&&balance>0?'is-overdue':'is-clear'),
     h('strong',{className:'overdue-bar-days'},overdue>0&&balance>0?dayCount(overdue):'0 days'),
     h('strong',{className:'overdue-bar-amount'},overdue>0&&balance>0?money(pending):money(0))),

@@ -189,7 +189,7 @@ button:active{transform:scale(.97)}
 .overdue-bar.is-overdue{background:#fff0f2;color:#9e1033;border:1px solid #f2bdc9}
 .overdue-bar.is-clear{background:#e6f6ee;color:#087149;border:1px solid #b8e3cd}
 .overdue-bar-days,.overdue-bar-amount{font-size:24px;font-weight:800;line-height:1.15;white-space:nowrap}
-.collection-form .collection-heading{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.collection-form .collection-heading,.section-heading-sm{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 .collection-form>input[name=amount]{min-height:46px;padding:8px 12px;font-size:17px;font-weight:700;color:#251b22;border:2px solid #9e1033;border-radius:10px;background:#fff}
 .collection-form>input[name=amount]::placeholder{font-weight:700;color:#6d5e67;opacity:1}
 .collection-form>input[name=amount]:focus-visible{outline:2px solid #d94c70;outline-offset:2px}
