@@ -289,7 +289,7 @@ function App({onSignOut,setupPasskey,authMessage}){
    ].map(([key,label,list])=>h('button',{type:'button',key,className:'mode-filter-card'+(mode===key?' chosen':''),'aria-pressed':mode===key,onClick:()=>M(key)},
     h('span',{className:'mode-filter-label'},label+' ('+list.length+')'),
     h('strong',{className:'mode-filter-amount'},money(total(list))))));
-   content=[hero(title,null),box('history-date-row',toggle([[today,'Today'],[yesterday,'Yesterday']],stamp,D),h('span',{className:'history-staff'},h('b',null,'Staff : '),'Harish · Arjun')),modeFilterCards,visible.length?transactions(visible):empty('No collections','No records match this selection.')];
+   content=[hero(title,null),box('history-date-row',toggle([[yesterday,'Yesterday'],[today,'Today']],stamp,D),h('span',{className:'history-staff'},h('b',null,'Staff : '),'Harish · Arjun')),modeFilterCards,visible.length?transactions(visible):empty('No collections','No records match this selection.')];
   }else if(view==='QR'){
    content=[hero(title,'QR lookup'),h(QrScanner,{onMatch:value=>{Q(value);U(value);V('');N('')}})];
   }else{
