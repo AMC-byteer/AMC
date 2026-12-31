@@ -170,7 +170,7 @@ button:active{transform:scale(.97)}
 .loan-id-value{display:block;font-size:22px;font-weight:800;color:#9e1033;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .loan-id-pill{justify-self:center;font-size:12px;font-weight:700;padding:5px 14px;background:#ffe7ed;color:#9e1033}
 .loan-id-right{justify-self:end;text-align:right}
-.loan-id-day{font-size:13px;font-weight:800;color:#5a3d49;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.loan-id-card .loan-id-day{font-size:13px;font-weight:800;color:#9e1033;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
 .customer-loan-day{text-align:left;width:100%}
 .customer-loan-day small{font-size:11.5px;color:#5a3d49;font-weight:600}
 .metric-rate strong{color:#9e1033}
