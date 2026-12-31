@@ -233,7 +233,7 @@ function App({onSignOut,setupPasskey,authMessage}){
     h('span',{className:'pill loan-id-pill'},opened.period)),
    overdue>0&&balance>0&&box('warning',h('strong',null,overdue+' days overdue'),h('span',null,'Pending collection '+money(pending))),
    h('h2',null,'Summary'),
-   metrics([[loan?'Loan amount':'Chit amount',money(opened.target),'principal'],['Total days',duration],['Per day collection',money(installment),'rate']]),
+   metrics([[loan?'Loan amount':'Chit amount',money(opened.target),'principal'],['Total days',duration],['Per day',money(installment),'rate']]),
    box('metrics loan-dates-metrics',
     box('',h('small',null,loan?'Loan start date':'Start date'),h('strong',null,fmtDate(startDate))),
     box('',h('small',null,loan?'Loan end date':'End date'),h('strong',null,fmtDate(endDate))),
