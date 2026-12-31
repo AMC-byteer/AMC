@@ -214,6 +214,9 @@ function App({onSignOut,setupPasskey,authMessage}){
     box('schedule',h('table',null,h('caption',null,'Installment schedule'),h('thead',null,h('tr',null,...['Day','Scheduled date','Installment','Paid'].map(x=>h('th',{scope:'col'},x)))),h('tbody',null,...Array.from({length:Math.min(12,duration-scheduleOffset)},(_,index)=>{const i=index+scheduleOffset;const d=new Date(date.getFullYear(),date.getMonth(),date.getDate()+i-6);return h('tr',{key:i},h('td',null,i+1),h('td',null,dayKey(d)),h('td',null,money(Math.min(installment,opened.target-i*installment))),h('td',null,money(Math.max(0,Math.min(installment,paid-i*installment)))))}))),box('schedule-controls',scheduleOffset>0&&button('Previous',()=>setSchedulePage(schedulePage-1),'accent'),h('small',null,(scheduleOffset+1)+'–'+Math.min(scheduleOffset+12,duration)+' of '+duration),scheduleOffset+12<duration&&button('Next',()=>setSchedulePage(schedulePage+1),'accent')))];
   }
   const fmtDate=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const dayCount=n=>n+' '+(n===1?'day':'days');
+  const remainingDays=Math.max(0,duration-covered);
+  const pendingDays=pending>0?Math.ceil(pending/installment):0;
   const startDate=new Date(date.getFullYear(),date.getMonth(),date.getDate()-covered);
   const endDate=new Date(date.getFullYear(),date.getMonth(),date.getDate()+(duration-covered));
   const lastPaidDate=accountRows[0]?.date?fmtDate(new Date(accountRows[0].date+'T12:00:00')):'No payments';
@@ -236,9 +239,9 @@ function App({onSignOut,setupPasskey,authMessage}){
     box('',h('small',null,loan?'Loan end date':'End date'),h('strong',null,fmtDate(endDate))),
     box('',h('small',null,'Last paid date'),h('strong',null,lastPaidDate))),
    h('article',{className:'record collection-meta loan-balance-meta'},
-    box('',h('small',null,'Total paid'),h('strong',{className:'loan-settled'},money(paid))),
-    box('loan-received-col',h('small',null,'Balance'),h('strong',{className:balance?'loan-balance':'loan-settled'},money(balance))),
-    box('',h('small',null,'Pending'),h('strong',{className:pending?'pending-value':undefined},money(pending)))),
+    box('',h('small',null,'Total paid'),h('strong',{className:'loan-settled'},money(paid)),h('small',{className:'meta-days'},dayCount(covered))),
+    box('loan-received-col',h('small',null,'Balance'),h('strong',{className:balance?'loan-balance':'loan-settled'},money(balance)),h('small',{className:'meta-days'},dayCount(remainingDays))),
+    box('',h('small',null,'Pending'),h('strong',{className:pending?'pending-value':undefined},money(pending)),h('small',{className:'meta-days'+(pending?' pending-value':'')},dayCount(pendingDays)))),
    balance>0&&h('form',{className:'record form collection-form',onSubmit:savePayment},h('h2',null,'Record collection'),h('label',null,'Collection amount (₹)',h('input',{name:'amount',type:'number',min:1,max:balance,required:true,inputMode:'numeric',value:paymentAmount,onChange:e=>setPaymentAmount(e.target.value),placeholder:'Enter amount'})),
     h('fieldset',null,h('legend',null,'Payment mode'),box('payment-options',...paymentModes.map((m,i)=>h('label',{key:m},h('input',{type:'radio',name:'mode',value:m,defaultChecked:i===0}),m)))),
     h('details',{className:'collection-remarks'},h('summary',null,'Add remarks (optional)'),h('input',{name:'remarks','aria-label':'Remarks',placeholder:'Add a note'})),h('button',{className:'primary'},loan?'Submit collection':'Register collection'))];
